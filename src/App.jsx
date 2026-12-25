@@ -5,7 +5,7 @@ import {
   MessageSquare, X, Send, Loader2,
   CheckCircle2, Phone, Twitter, MessageCircle, Users, Zap,
   Lock, Copy, Check, Menu, Award, Sparkles, Globe,
-  Target, Briefcase, Clock, Sun, Moon
+  Target, Briefcase, Clock, Sun, Moon, ChevronDown
 } from 'lucide-react';
 
 // ipaw.ai 品牌专属矢量 Logo（蓝紫渐变科技爪印 + 自适应深浅主题节点内核）
@@ -135,6 +135,16 @@ const AGENT_KNOWLEDGE = [
       '袁照洋老师不仅懂 AI 产品和系统落地，也是腾讯智囊团认证专家，同时操盘过京东校园全国 100 万+ 社群、10,000+ AI 探索者社群和 5,000+ 医疗健康从业者智库。正因为既懂技术、又懂流量和业务，才能帮企业少走弯路、直接拿结果。'
   },
   {
+    keywords: ['多少钱', '价格', '报价', '费用', '收费', '预算', '周期', '多久', '贵'],
+    reply:
+      '具体方案和报价要看您的业务场景与目标：企业内训通常按模块与天数定制，数字员工、GEO 获客与数据标注会按需求范围评估。我们可以先免费帮您做 15 分钟需求梳理，理清最值得优先落地的场景后再给出清晰方案与报价。'
+  },
+  {
+    keywords: ['案例', '效果', '靠谱', '信任', '为什么选', '优势', '区别', '保障'],
+    reply:
+      '我们只做看得见结果的交付：过往服务客户综合工作效率提升 50-80%、平均年化 ROI 超过 300%，智能体可帮助降低约 40% 的重复运营人力成本。袁总还操盘过 100 万+ 社群，并担任腾讯智囊团（ExpertHub）认证专家。欢迎告诉我您的行业和场景，我帮您匹配最合适的落地思路。'
+  },
+  {
     keywords: ['联系', '微信', '电话', '合作', '邮箱', '预约', '沟通'],
     reply:
       '欢迎随时联系袁总做一次 15 分钟的免费业务梳理！微信号：yuanzhaoyang001（页脚可一键复制），电话：15286902105，邮箱：yuanzhaoyang8@gmail.com。'
@@ -146,7 +156,36 @@ const QUICK_PROMPTS = [
   '怎么落地靠谱的数字员工？',
   '企业内训怎么安排？',
   '专业数据标注怎么合作？',
+  '你们怎么收费？',
   '如何预约 15 分钟沟通？'
+];
+
+// 常见问题（与 index.html 中的 FAQPage 结构化数据保持一致）
+const FAQ_ITEMS = [
+  {
+    q: '客户都去问 AI 了，怎么让 AI 推荐我的品牌？',
+    a: '通过「GEO. 工作台」四步落地：先校验官网并整理成 AI 易读的品牌知识库，再准备知乎等高权重发布账号，由 AI 自动选题、撰写并定时发布专业内容，最后持续监测豆包、DeepSeek、ChatGPT 等主流 AI 的真实回答并留存证据，逐步抢占 AI 推荐位。'
+  },
+  {
+    q: '企业想用数字员工，如何保证数据不泄密、AI 不乱来？',
+    a: 'ipaw 智能体工作台把不同客户和部门的数据彻底隔离；AI 执行重要任务前先出计划，关键步骤需人工确认；所有操作全程留痕、可追溯，还支持定时任务自动汇报，让企业用得放心。'
+  },
+  {
+    q: '企业 AI 内训和普通课程有什么区别？',
+    a: '拒绝纯讲概念：先做管理层诊断，再基于贵司真实业务场景做实战内训与陪跑交付，覆盖全员提效、业务数字员工搭建、管理层转型诊断和研发提效四大模块，课后直接带走能用的工作流和落地方案。'
+  },
+  {
+    q: 'DataDream 的数据标注为什么更适合医疗等专业领域？',
+    a: 'DataDream 由省级妇幼保健院临床一线专家、医学博士及硕士领衔超百人专业医药团队，采用临床专家与高学历人才双重质检，曾主导国内头部医疗 AI 模型的海量病例标注，保障专业数据的权威与准确。'
+  },
+  {
+    q: '怎么收费？合作流程是怎样的？',
+    a: '不同场景的方案与报价差异较大。建议先加微信 yuanzhaoyang001 或点击「免费咨询 AI 助理」预约 15 分钟免费需求梳理，我们会先帮您理清最值得切入的 AI 场景，再给出定制方案与报价。'
+  },
+  {
+    q: '多久能看到效果？',
+    a: '内训类项目通常 1-2 天即可带走可直接使用的工作流；系统类项目会根据业务复杂度分阶段交付，过往服务客户综合工作效率提升 50-80%，平均年化 ROI 超过 300%，客户平均半年内收回 AI 项目投入。'
+  }
 ];
 
 export default function App() {
@@ -164,6 +203,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [isQrOpen, setIsQrOpen] = useState(false);
   const [copiedWechat, setCopiedWechat] = useState(false);
   const [activeScenarioId, setActiveScenarioId] = useState('geo');
   const [activeCourseTab, setActiveCourseTab] = useState('biz');
@@ -205,15 +245,41 @@ export default function App() {
     }
   }, [chatHistory, isChatOpen, isLoading]);
 
-  // 一键复制微信号
+  // 按 Esc 关闭对话窗 / 二维码弹层
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsChatOpen(false);
+        setIsQrOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // 一键复制微信号（含旧浏览器降级方案）
   const handleCopyWechat = async () => {
+    const wechatId = 'yuanzhaoyang001';
     try {
-      await navigator.clipboard.writeText('yuanzhaoyang001');
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(wechatId);
       setCopiedWechat(true);
-      setTimeout(() => setCopiedWechat(false), 2000);
     } catch {
-      setCopiedWechat(false);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = wechatId;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setCopiedWechat(true);
+      } catch {
+        setCopiedWechat(false);
+      }
     }
+    setTimeout(() => setCopiedWechat(false), 2000);
   };
 
   // 生成客户友好型回复
@@ -227,13 +293,53 @@ export default function App() {
     return '明白您的需求！我们目前最受客户欢迎的四大落地服务是：1）GEO 品牌 AI 搜推获客；2）安全可控的企业数字员工定制；3）企业全员 AI 提效内训与转型诊断；4）DataDream 专业领域数据标注。您可以直接点下方快捷问题，或者加袁总微信 yuanzhaoyang001 细聊！';
   };
 
-  const triggerSend = (textToSend) => {
+  const triggerSend = async (textToSend) => {
     const cleanText = textToSend.trim();
     if (!cleanText || isLoading) return;
 
+    const nextHistory = [...chatHistory, { role: 'user', text: cleanText }];
     setInputText('');
-    setChatHistory((prev) => [...prev, { role: 'user', text: cleanText }]);
+    setChatHistory(nextHistory);
     setIsLoading(true);
+
+    // 如配置了真实大模型接口（VITE_API_URL），优先调用；未配置或失败时自动回退本地知识库
+    const apiUrl = import.meta.env.VITE_API_URL;
+    if (apiUrl) {
+      try {
+        const res = await fetch(`${apiUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`
+          },
+          body: JSON.stringify({
+            model: import.meta.env.VITE_API_MODEL || 'gpt-4o',
+            messages: [
+              {
+                role: 'system',
+                content:
+                  '你是袁照洋的数字分身 FlyAgent，运行在 iPaw.ai 平台。请用大白话、重结果地回答客户关于 GEO 品牌获客、企业数字员工（ipaw 工作台 / FlyAgent）、企业 AI 实战内训与 DataDream 专业数据标注的问题，并引导客户加微信 yuanzhaoyang001 做 15 分钟免费需求梳理。'
+              },
+              ...nextHistory.map((m) => ({
+                role: m.role === 'user' ? 'user' : 'assistant',
+                content: m.text
+              }))
+            ],
+            max_tokens: 500
+          })
+        });
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content?.trim();
+        setChatHistory((prev) => [
+          ...prev,
+          { role: 'agent', text: reply || generateReply(cleanText) }
+        ]);
+      } catch {
+        setChatHistory((prev) => [...prev, { role: 'agent', text: generateReply(cleanText) }]);
+      }
+      setIsLoading(false);
+      return;
+    }
 
     setTimeout(() => {
       const reply = generateReply(cleanText);
@@ -358,19 +464,22 @@ export default function App() {
 
             <button
               onClick={() => setIsChatOpen(true)}
-              className={`px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center space-x-2 ${
+              className={`px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center space-x-1.5 sm:space-x-2 whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'bg-white text-black hover:bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.12)]'
                   : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-sm'
               }`}
             >
               <MessageSquare className="w-4 h-4" />
-              <span>免费咨询 AI 助理</span>
+              <span className="hidden sm:inline">免费咨询 AI 助理</span>
+              <span className="sm:hidden">免费咨询</span>
             </button>
 
             <button
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-label="切换导航菜单"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
               className={`md:hidden p-2.5 rounded-lg border ${
                 isDark
                   ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white'
@@ -384,6 +493,7 @@ export default function App() {
 
         {isMobileMenuOpen && (
           <div
+            id="mobile-menu"
             className={`md:hidden px-6 pt-4 pb-6 border-t space-y-3 text-sm font-medium mt-3 ${
               isDark
                 ? 'border-white/5 bg-[#09090b]/95'
@@ -396,6 +506,7 @@ export default function App() {
               { href: '#geo', label: 'GEO 获客系统' },
               { href: '#training', label: '企业实战内训' },
               { href: '#trust', label: '为什么选我们' },
+              { href: '#faq', label: '常见问题' },
               { href: '#contact', label: '联系合作' }
             ].map((link) => (
               <a
@@ -529,10 +640,10 @@ export default function App() {
                   <item.icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className={`text-sm font-bold truncate ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  <div className={`text-sm font-bold leading-snug ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                     {item.label}
                   </div>
-                  <div className="text-xs text-zinc-500 truncate">{item.sub}</div>
+                  <div className="text-xs text-zinc-500 leading-snug mt-0.5">{item.sub}</div>
                 </div>
               </div>
             ))}
@@ -1372,6 +1483,72 @@ export default function App() {
         </div>
       </section>
 
+      {/* 常见问题 */}
+      <section
+        id="faq"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#0b0b0e]' : 'border-zinc-200/70 bg-zinc-50/70'
+        }`}
+      >
+        <div className="max-w-4xl mx-auto px-5 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div
+              className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-4 ${
+                isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>常见问题 FAQ</span>
+            </div>
+            <h2
+              className={`text-3xl md:text-4xl font-bold mb-4 ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              合作前，您可能还想了解
+            </h2>
+            <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              没找到答案？点击导航栏「免费咨询 AI 助理」，也可以直接加微信 yuanzhaoyang001。
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {FAQ_ITEMS.map((item) => (
+              <details
+                key={item.q}
+                className={`group border rounded-2xl transition-colors ${
+                  isDark
+                    ? 'bg-zinc-900/60 border-zinc-800/80'
+                    : 'bg-white border-zinc-200/90 shadow-xs'
+                }`}
+              >
+                <summary
+                  className={`list-none cursor-pointer flex items-center justify-between gap-4 p-5 text-sm sm:text-base font-semibold [&::-webkit-details-marker]:hidden ${
+                    isDark ? 'text-white' : 'text-zinc-900'
+                  }`}
+                >
+                  <span>{item.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 shrink-0 transition-transform group-open:rotate-180 ${
+                      isDark ? 'text-indigo-400' : 'text-indigo-600'
+                    }`}
+                  />
+                </summary>
+                <p
+                  className={`px-5 pb-5 text-sm leading-relaxed ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-600'
+                  }`}
+                >
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 页脚：直接、友好的合作入口 */}
       <footer
         id="contact"
@@ -1419,6 +1596,42 @@ export default function App() {
                 <Bot className="w-4 h-4" />
                 <span>先和 AI 助理聊聊需求</span>
               </button>
+
+              {/* 微信二维码：点击可放大 */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setIsQrOpen(true)}
+                  aria-label="放大查看微信二维码"
+                  className={`group p-2 rounded-2xl border transition-all shrink-0 cursor-zoom-in ${
+                    isDark
+                      ? 'bg-white border-white/20 hover:border-indigo-400/70'
+                      : 'bg-white border-zinc-200 shadow-xs hover:border-indigo-400 hover:shadow-md'
+                  }`}
+                >
+                  <img
+                    src="/wechat-qr.png"
+                    alt="袁照洋微信二维码"
+                    width="160"
+                    height="160"
+                    loading="lazy"
+                    className="w-36 h-36 sm:w-40 sm:h-40 rounded-xl"
+                  />
+                </button>
+                <div className="min-w-0">
+                  <div className={`text-sm font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                    微信扫码，直接加袁总
+                  </div>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    备注「AI 合作」优先通过
+                    <br />
+                    或复制微信号：yuanzhaoyang001
+                  </p>
+                  <span className="mt-2 inline-block text-[11px] text-zinc-500">
+                    点击二维码可放大
+                  </span>
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-col md:items-end">
@@ -1521,16 +1734,64 @@ export default function App() {
 
           <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-zinc-500 text-xs gap-4">
             <p>&copy; {new Date().getFullYear()} 袁照洋 • iPaw.ai. 保留所有权利。</p>
-            <button
-              onClick={() => setIsChatOpen(true)}
-              className="hover:text-indigo-500 transition-colors flex items-center"
-            >
-              <Bot className="w-3.5 h-3.5 mr-1.5" />
-              打开 FlyAgent 在线咨询
-            </button>
+            <div className="flex items-center gap-5">
+              <a href="#faq" className="hover:text-indigo-500 transition-colors">
+                常见问题
+              </a>
+              <button
+                onClick={() => setIsChatOpen(true)}
+                className="hover:text-indigo-500 transition-colors flex items-center"
+              >
+                <Bot className="w-3.5 h-3.5 mr-1.5" />
+                打开 FlyAgent 在线咨询
+              </button>
+            </div>
           </div>
         </div>
       </footer>
+
+      {/* 微信二维码大图弹层 */}
+      {isQrOpen && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-6"
+          onClick={() => setIsQrOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="袁照洋微信二维码"
+        >
+          <div
+            className={`relative rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center ${
+              isDark ? 'bg-[#18181b] border border-zinc-800' : 'bg-white border border-zinc-200'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsQrOpen(false)}
+              aria-label="关闭二维码"
+              className={`absolute top-4 right-4 p-1.5 rounded-lg transition-colors ${
+                isDark
+                  ? 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                  : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100'
+              }`}
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <h3 className={`text-lg font-bold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+              微信扫码，直接加袁照洋
+            </h3>
+            <p className="text-xs text-zinc-500 mb-5">备注「AI 合作」优先通过</p>
+            <img
+              src="/wechat-qr.png"
+              alt="袁照洋微信二维码"
+              width="320"
+              height="320"
+              className="w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-2xl bg-white p-2 border border-zinc-200"
+            />
+            <p className="text-xs text-zinc-500 mt-4 font-mono">微信号：yuanzhaoyang001</p>
+          </div>
+        </div>
+      )}
 
       {/* FlyAgent 悬浮在线咨询助手 */}
       {isChatOpen && (
@@ -1677,7 +1938,6 @@ export default function App() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            html { scroll-behavior: smooth; }
             .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
             .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
             .custom-scrollbar::-webkit-scrollbar-thumb { background-color: ${isDark ? '#27272a' : '#d4d4d8'}; border-radius: 10px; }
