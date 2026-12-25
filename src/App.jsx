@@ -17,7 +17,7 @@ function IpawLogo({ className = 'w-8 h-8', gradId = 'ipaw-logo-grad', isDark = t
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="ipaw.ai logo"
+      aria-label="iPaw.ai logo"
     >
       <defs>
         <linearGradient id={gradId} x1="12%" y1="15%" x2="88%" y2="85%">
@@ -313,7 +313,7 @@ export default function App() {
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
-              ipaw<span className="text-indigo-500">.ai</span>
+              iPaw<span className="text-indigo-500">.ai</span>
             </span>
           </a>
 
@@ -1405,7 +1405,7 @@ export default function App() {
                     isDark ? 'text-white' : 'text-zinc-900'
                   }`}
                 >
-                  ipaw<span className="text-indigo-500">.ai</span>
+                  iPaw<span className="text-indigo-500">.ai</span>
                 </span>
               </div>
               <h3 className={`text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
@@ -1526,7 +1526,7 @@ export default function App() {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-zinc-500 text-xs gap-4">
-            <p>&copy; {new Date().getFullYear()} 袁照洋 • ipaw.ai. 保留所有权利。</p>
+            <p>&copy; {new Date().getFullYear()} 袁照洋 • iPaw.ai. 保留所有权利。</p>
             <button
               onClick={() => setIsChatOpen(true)}
               className="hover:text-indigo-500 transition-colors flex items-center"
