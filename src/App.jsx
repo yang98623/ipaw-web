@@ -1,31 +1,200 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Network, Database, Bot, TrendingUp, ArrowRight, ShieldCheck, Activity, Layers, MessageSquare, X, Send, Loader2, Link, CheckCircle2, Phone, Twitter, MessageCircle, Users, Zap, Mail, Sun, Moon } from 'lucide-react';
+import {
+  Database, Bot, TrendingUp,
+  Github, Mail, ArrowRight, ShieldCheck, Activity,
+  MessageSquare, X, Send, Loader2,
+  CheckCircle2, Phone, Twitter, MessageCircle, Users, Zap,
+  Lock, Copy, Check, Menu, Award, Sparkles, Globe,
+  Target, Briefcase, Clock, Sun, Moon
+} from 'lucide-react';
+
+// ipaw.ai 品牌专属矢量 Logo（蓝紫渐变科技爪印 + 自适应深浅主题节点内核）
+function IpawLogo({ className = 'w-8 h-8', gradId = 'ipaw-logo-grad', isDark = true }) {
+  const nodeColor = isDark ? '#09090b' : '#ffffff';
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="ipaw.ai logo"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="12%" y1="15%" x2="88%" y2="85%">
+          <stop offset="0%" stopColor="#06B6D4" />
+          <stop offset="48%" stopColor="#2563EB" />
+          <stop offset="100%" stopColor="#9333EA" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="19" cy="48" rx="9.5" ry="12.5" transform="rotate(-24 19 48)" fill={`url(#${gradId})`} />
+      <ellipse cx="37" cy="29" rx="10" ry="13.5" transform="rotate(-10 37 29)" fill={`url(#${gradId})`} />
+      <ellipse cx="63" cy="29" rx="10" ry="13.5" transform="rotate(10 63 29)" fill={`url(#${gradId})`} />
+      <ellipse cx="81" cy="48" rx="9.5" ry="12.5" transform="rotate(24 81 48)" fill={`url(#${gradId})`} />
+      <path
+        d="M50 44C38.5 44 26 60 24.5 70.5C23.2 79.5 31 86 39.5 83.8C44.5 82.5 46.8 80.5 50 80.5C53.2 80.5 55.5 82.5 60.5 83.8C69 86 76.8 79.5 75.5 70.5C74 60 61.5 44 50 44Z"
+        fill={`url(#${gradId})`}
+      />
+      <path d="M50 56L37 72" stroke={nodeColor} strokeWidth="4.2" strokeLinecap="round" />
+      <path d="M50 56C51 64.5 55 69.5 63.5 72" stroke={nodeColor} strokeWidth="4.2" strokeLinecap="round" />
+      <circle cx="50" cy="56" r="5.2" fill={nodeColor} />
+      <circle cx="37" cy="72" r="5.2" fill={nodeColor} />
+      <circle cx="63.5" cy="72" r="5.2" fill={nodeColor} />
+    </svg>
+  );
+}
+
+// 客户痛点与解决方案交互诊断数据（完全面向客户价值，去除晦涩技术黑话）
+const CUSTOMER_SCENARIOS = [
+  {
+    id: 'geo',
+    tabLabel: '客户问 AI，却搜不到我的品牌',
+    badge: '获客增长 • GEO. 工作台',
+    color: 'purple',
+    pain: '越来越多客户买东西、找服务前先问豆包、DeepSeek 或 ChatGPT，但 AI 总是推荐竞争对手，从不提您的品牌，传统广告费越投越贵。',
+    solution: '通过我们自研的「GEO. 工作台」，先帮您把官网资料整理成 AI 信任的品牌知识库，再自动选题、批量生产专业内容并发布到知乎等高权重平台，最后持续监测各大 AI 的真实回答与推荐证据。',
+    outcomes: [
+      '抢占 AI 问答中的行业推荐位，获取精准自然流量',
+      '全流程支持定时自动运行，省去高昂的人工写稿成本',
+      '每条监测都有各大 AI 的真实回答截图与证据留存，效果看得见'
+    ],
+    ctaText: '咨询 GEO 品牌获客方案',
+    prompt: '我的品牌在 AI 里搜不到，GEO 工作台怎么帮我们提升推荐率？'
+  },
+  {
+    id: 'agent',
+    tabLabel: '想用 AI 数字员工，但怕泄密、怕出错',
+    badge: '降本提效 • ipaw 工作台 + FlyAgent',
+    color: 'indigo',
+    pain: '想让 AI 帮团队处理客服、整理资料、跟进业务流程，但市面上的普通工具容易胡说八道、越权操作，更担心把公司核心机密泄露给别人。',
+    solution: '采用我们企业级的「ipaw 工作台」与「FlyAgent 数字分身」，不同部门和客户的数据彻底隔离不串门；AI 干活前先出计划、关键步骤由人审批把关，还支持设定定时任务自动汇报，稳妥接管重复性工作。',
+    outcomes: [
+      '数据严格隔离、每一步操作均可追溯，老板用得放心',
+      '把销冠与行业专家的经验变成 7×24 小时在线的数字分身',
+      '客服与重复性运营人力成本平均下降 40%'
+    ],
+    ctaText: '咨询企业数字员工落地',
+    prompt: '我们想在公司内部署安全可控的 AI 数字员工，具体怎么落地？'
+  },
+  {
+    id: 'training',
+    tabLabel: '花钱买了 AI 工具，员工还是不会用',
+    badge: '组织升级 • 企业实战内训与咨询',
+    color: 'orange',
+    pain: '管理层很焦虑，员工听了很多概念课依然落不到日常工作里；不知道该从哪个部门先试点，怕盲目投入打水漂。',
+    solution: '提供「先诊断 + 实战内训 + 陪跑交付」三位一体服务。不讲虚头巴脑的理论，直接拿贵司真实业务场景现场演练，课后直接带走能用的工作流和落地方案。',
+    outcomes: [
+      '覆盖全员提效、业务智能体搭建与研发提效，按岗位定制',
+      '服务客户综合工作效率提升 50-80%，平均年化 ROI 超 300%',
+      '帮企业避开 AI 转型大坑，把预算花在最能出业绩的刀刃上'
+    ],
+    ctaText: '获取企业内训与诊断方案',
+    prompt: '想了解企业 AI 内训和业务诊断的具体安排与合作方式。'
+  },
+  {
+    id: 'data',
+    tabLabel: '通用 AI 不懂行，专业问题经常胡说',
+    badge: '行业壁垒 • DataDream 专业数据',
+    color: 'emerald',
+    pain: '在医疗健康等严肃专业领域，通用大模型缺乏高质量行业语料，回答流于表面甚至出现专业错误，根本不敢直接给客户用。',
+    solution: '依托「DataDream」专业数据标注团队，由省级临床一线专家、医学硕博领衔超百人专业医药团队，为您定制高标准、高精度的专业知识与病例标注数据。',
+    outcomes: [
+      '临床专家 + 高学历人才双重质检，保障数据权威准确',
+      '让您的行业 AI 真正听懂行话、答得专业，建立竞争壁垒',
+      '曾服务国内头部医疗 AI 模型海量数据建设，交付稳定可靠'
+    ],
+    ctaText: '咨询专业数据标注合作',
+    prompt: '我们需要高质量的医疗或专业领域数据标注，DataDream 怎么合作？'
+  }
+];
+
+// 客户友好版 FlyAgent 知识库回复（全大白话、重结果）
+const AGENT_KNOWLEDGE = [
+  {
+    keywords: ['geo', '搜不到', '推荐', '品牌', '获客', '知乎', '工作台'],
+    reply:
+      '「GEO. 工作台」专门解决“客户问 AI 时搜不到您品牌”的痛点！只需 4 步：1）确认官网整理品牌知识库；2）按需准备知乎等权威平台账号；3）AI 自动选题写专业文章并发布；4）持续监测各大 AI 平台的真实回答并留存证据。系统还能定时自动运行，帮您低成本抢占 AI 推荐位。'
+  },
+  {
+    keywords: ['ipaw', '数字员工', '安全', '泄密', '落地', 'flyagent', '分身'],
+    reply:
+      '我们的「ipaw 企业级工作台」+「FlyAgent 数字分身」专治“AI 不好用、怕泄密、怕出错”：不同客户和部门的数据彻底隔离；AI 干活前先给计划，关键操作必须经过人工确认；支持 7×24 小时自动承接咨询与定时跟进任务，帮企业平均降低 40% 的客服与重复运营成本。'
+  },
+  {
+    keywords: ['培训', '内训', '咨询', '诊断', '课程', '怎么收费', '团队'],
+    reply:
+      '我们的企业 AI 赋能主打“学完就能用、用完能出业绩”：包含高管转型诊断、全员提效实战营、业务智能体搭建和研发提效 4 大模块。我们会先了解贵司业务痛点，带着真实案例现场实操，过往服务企业综合提效 50-80%，平均年化 ROI 超过 300%。欢迎加微信 yuanzhaoyang001 聊聊贵司团队规模，为您定制方案。'
+  },
+  {
+    keywords: ['datadream', '标注', '数据', '病例', '医疗', '不懂行'],
+    reply:
+      '如果通用 AI 在您的专业领域经常“胡说八道”，本质上是缺少高质量专业数据。DataDream 拥有省级临床专家、医学硕博领衔的超百人医药标注团队，能为您打造严苛质检的行业数据底座，让 AI 真正懂行、靠谱。'
+  },
+  {
+    keywords: ['社群', '京东', '流量', '私域', '背景', '是谁'],
+    reply:
+      '袁照洋老师不仅懂 AI 产品和系统落地，也是腾讯智囊团认证专家，同时操盘过京东校园全国 100 万+ 社群、10,000+ AI 探索者社群和 5,000+ 医疗健康从业者智库。正因为既懂技术、又懂流量和业务，才能帮企业少走弯路、直接拿结果。'
+  },
+  {
+    keywords: ['联系', '微信', '电话', '合作', '邮箱', '预约', '沟通'],
+    reply:
+      '欢迎随时联系袁总做一次 15 分钟的免费业务梳理！微信号：yuanzhaoyang001（页脚可一键复制），电话：15286902105，邮箱：yuanzhaoyang8@gmail.com。'
+  }
+];
+
+const QUICK_PROMPTS = [
+  'AI 搜不到我品牌怎么办？',
+  '怎么落地靠谱的数字员工？',
+  '企业内训怎么安排？',
+  '专业数据标注怎么合作？',
+  '如何预约 15 分钟沟通？'
+];
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('ipaw-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // 忽略隐私模式或沙箱下的 localStorage 限制
+    }
+    return 'dark';
+  });
+  const isDark = theme === 'dark';
+
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [copiedWechat, setCopiedWechat] = useState(false);
+  const [activeScenarioId, setActiveScenarioId] = useState('geo');
+  const [activeCourseTab, setActiveCourseTab] = useState('biz');
   const [chatHistory, setChatHistory] = useState([
-    { role: 'agent', text: '您好，我是运行在 ipaw.ai 上的数字分身 FlyAgent。袁总（Yuan Zhaoyang）赋予了我他的核心架构经验、行业知识与百万级社群运营方法论。请问有什么可以帮您？' }
+    {
+      role: 'agent',
+      text: '您好！我是袁总的 AI 助理 FlyAgent。不管您是想让 AI 主动推荐您的品牌、给团队配数字员工，还是想做企业 AI 提效培训，都可以直接问我，我会用大白话帮您理清最划算的落地方案！'
+    }
   ]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const chatEndRef = useRef(null);
 
-  const [isDark, setIsDark] = useState(() => {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
-    if (saved) return saved === 'dark';
-    return typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)').matches : true;
-  });
+  const activeScenario =
+    CUSTOMER_SCENARIOS.find((s) => s.id === activeScenarioId) || CUSTOMER_SCENARIOS[0];
+
+  // 持久化主题偏好
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem('ipaw-theme', next);
+      } catch {
+        // 忽略存储限制
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    document.documentElement.classList.toggle('light', !isDark);
-    document.body.style.backgroundColor = isDark ? '#09090b' : '#ffffff';
-    document.body.style.colorScheme = isDark ? 'dark' : 'light';
-  }, [isDark]);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -36,157 +205,882 @@ export default function App() {
     }
   }, [chatHistory, isChatOpen, isLoading]);
 
-  const handleSendMessage = async (e) => {
-    e.preventDefault();
-    if (!inputText.trim() || isLoading) return;
-    const userText = inputText.trim();
-    setInputText('');
-    const newHistory = [...chatHistory, { role: 'user', text: userText }];
-    setChatHistory(newHistory);
-    setIsLoading(true);
-
+  // 一键复制微信号
+  const handleCopyWechat = async () => {
     try {
-      const messages = [
-        {
-          role: 'system',
-          content: '你是袁照洋的数字分身 FlyAgent，运行在 ipaw.ai 平台。你精通 AI 智能体架构、MHCopilot 算力网关、DataDream 数据标注、百万级社群运营与企业 AI 落地。请以专业、简洁、极客风格回答访客问题。'
-        },
-        ...newHistory.map(m => ({
-          role: m.role === 'user' ? 'user' : 'assistant',
-          content: m.text
-        }))
-      ];
-
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${import.meta.env.VITE_API_KEY}`
-        },
-        body: JSON.stringify({
-          model: import.meta.env.VITE_API_MODEL || 'gpt-4o',
-          messages,
-          max_tokens: 500
-        })
-      });
-
-      const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || '[系统错误：未获取到回复]';
-      setChatHistory(prev => [...prev, { role: 'agent', text: reply }]);
+      await navigator.clipboard.writeText('yuanzhaoyang001');
+      setCopiedWechat(true);
+      setTimeout(() => setCopiedWechat(false), 2000);
     } catch {
-      setChatHistory(prev => [...prev, { role: 'agent', text: '[系统错误：连接 MHCopilot 网关失败，请稍后重试。]' }]);
+      setCopiedWechat(false);
     }
-    setIsLoading(false);
   };
 
-  const t = {
-    heading: isDark ? 'text-white' : 'text-zinc-900',
-    muted: isDark ? 'text-zinc-400' : 'text-zinc-600',
-    card: isDark
-      ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800/50'
-      : 'bg-gradient-to-br from-white to-zinc-50 border border-zinc-200',
-    primaryBtn: isDark ? 'bg-white text-black hover:bg-zinc-200' : 'bg-zinc-900 text-white hover:bg-zinc-700',
-    panel: isDark ? 'bg-[#0f0f13] border-zinc-800' : 'bg-white border-zinc-200',
-    panelHeader: isDark ? 'bg-[#18181b] border-zinc-800' : 'bg-zinc-50 border-zinc-200',
+  // 生成客户友好型回复
+  const generateReply = (query) => {
+    const lower = query.toLowerCase();
+    for (const item of AGENT_KNOWLEDGE) {
+      if (item.keywords.some((kw) => lower.includes(kw))) {
+        return item.reply;
+      }
+    }
+    return '明白您的需求！我们目前最受客户欢迎的四大落地服务是：1）GEO 品牌 AI 搜推获客；2）安全可控的企业数字员工定制；3）企业全员 AI 提效内训与转型诊断；4）DataDream 专业领域数据标注。您可以直接点下方快捷问题，或者加袁总微信 yuanzhaoyang001 细聊！';
+  };
+
+  const triggerSend = (textToSend) => {
+    const cleanText = textToSend.trim();
+    if (!cleanText || isLoading) return;
+
+    setInputText('');
+    setChatHistory((prev) => [...prev, { role: 'user', text: cleanText }]);
+    setIsLoading(true);
+
+    setTimeout(() => {
+      const reply = generateReply(cleanText);
+      setChatHistory((prev) => [...prev, { role: 'agent', text: reply }]);
+      setIsLoading(false);
+    }, 550);
+  };
+
+  // 从页面任意场景按钮一键唤起对话并自动提问
+  const openChatWithPrompt = (promptText) => {
+    setIsChatOpen(true);
+    setTimeout(() => {
+      triggerSend(promptText);
+    }, 150);
+  };
+
+  const handleSendMessage = (e) => {
+    e.preventDefault();
+    triggerSend(inputText);
+  };
+
+  // 企业内训四大模块（客户能立刻看懂的价值表述）
+  const trainingTracks = {
+    biz: {
+      title: '企业全员 AI 提效实战营',
+      duration: '1-2 天 • 面向市场/运营/行政/客服',
+      desc: '手把手带员工用 AI 搞定文案、PPT、数据分析、客服回复和日常报表，直接把每个人的工作效率拉高 50% 以上，告别“听完就忘”。'
+    },
+    agent: {
+      title: '业务部门专属数字员工搭建',
+      duration: '1-2 天 • 面向业务骨干与管理者',
+      desc: '不需要懂写代码，现场带着业务骨干把公司沉淀的 SOP、产品手册和销售话术做成 7×24 小时在线的智能助手，把好经验复制给全团队。'
+    },
+    exec: {
+      title: '管理层 AI 转型诊断与避坑指南',
+      duration: '半天 - 1 天 • 面向老板与核心高管',
+      desc: '帮管理层看清哪些环节最值得先上 AI、怎么算清投入产出比（ROI），现场输出一份贴合贵司业务现状的 AI 落地路线图。'
+    },
+    dev: {
+      title: '研发团队 AI 编程与交付提效',
+      duration: '1 天 • 面向技术与产品团队',
+      desc: '用成熟的 AI 辅助开发、自动化审查与质量把关流程，大幅缩短产品从想法到上线的时间，让小团队也能跑出大厂交付速度。'
+    }
   };
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-300 ${isDark ? 'bg-[#09090b] text-zinc-300' : 'bg-white text-zinc-700'}`}>
-      {/* Navbar */}
-      <nav className={`fixed top-0 w-full z-40 transition-all duration-300 ${isScrolled ? (isDark ? 'bg-[#09090b]/80 backdrop-blur-lg border-b border-white/5 py-4' : 'bg-white/80 backdrop-blur-lg border-b border-zinc-200 py-4') : 'bg-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <Layers className="w-6 h-6 text-indigo-500" />
-            <span className={`text-xl font-bold tracking-tight ${t.heading}`}>ipaw<span className="text-indigo-500">.ai</span></span>
+    <div
+      className={`min-h-screen font-sans selection:bg-indigo-500/30 overflow-x-hidden transition-colors duration-300 ${
+        isDark
+          ? 'bg-[#09090b] text-zinc-300 selection:text-indigo-200'
+          : 'bg-white text-zinc-600 selection:text-indigo-900'
+      }`}
+    >
+      {/* 顶部悬浮导航栏 */}
+      <nav
+        className={`fixed top-0 w-full z-40 transition-all duration-300 ${
+          isScrolled || isMobileMenuOpen
+            ? isDark
+              ? 'bg-[#09090b]/85 backdrop-blur-xl border-b border-white/5 py-3.5'
+              : 'bg-white/85 backdrop-blur-xl border-b border-zinc-200/80 py-3.5 shadow-sm'
+            : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 flex justify-between items-center">
+          <a href="#" className="flex items-center space-x-2.5 group">
+            <div
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors p-1 ${
+                isDark
+                  ? 'bg-white/[0.04] border-white/10 group-hover:border-cyan-400/50'
+                  : 'bg-zinc-50 border-zinc-200 group-hover:border-indigo-400/60 shadow-xs'
+              }`}
+            >
+              <IpawLogo className="w-7 h-7" gradId="ipaw-nav-grad" isDark={isDark} />
+            </div>
+            <span
+              className={`text-xl font-bold tracking-tight ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              ipaw<span className="text-indigo-500">.ai</span>
+            </span>
+          </a>
+
+          <div
+            className={`hidden md:flex items-center space-x-8 text-sm font-medium ${
+              isDark ? 'text-zinc-400' : 'text-zinc-600'
+            }`}
+          >
+            <a href="#solutions" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>能帮您解决什么</a>
+            <a href="#products" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>核心产品服务</a>
+            <a href="#geo" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>GEO 获客系统</a>
+            <a href="#training" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>企业实战内训</a>
+            <a href="#trust" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>为什么选我们</a>
+            <a href="#contact" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>联系合作</a>
           </div>
-          <div className={`hidden md:flex space-x-8 text-sm font-medium ${t.muted}`}>
-            <a href="#architect" className={`${isDark ? 'hover:text-white' : 'hover:text-zinc-900'} transition-colors`}>架构全景</a>
-            <a href="#datadream" className={`${isDark ? 'hover:text-white' : 'hover:text-zinc-900'} transition-colors`}>DataDream</a>
-            <a href="#flyagent" className={`${isDark ? 'hover:text-white' : 'hover:text-zinc-900'} transition-colors`}>FlyAgent</a>
-            <a href="#training" className={`${isDark ? 'hover:text-white' : 'hover:text-zinc-900'} transition-colors`}>企业内训</a>
-          </div>
-          <div className="flex items-center space-x-3">
-            <button onClick={() => setIsDark(!isDark)} aria-label="切换深色/浅色主题" title={isDark ? '切换到浅色模式' : '切换到深色模式'} className={`p-2.5 rounded-full border transition-all ${isDark ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700' : 'bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300'}`}>
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+
+          <div className="flex items-center space-x-2.5 sm:space-x-3">
+            {/* 深色 / 浅色背景切换按钮 */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? '切换到白色背景' : '切换到黑色背景'}
+              title={isDark ? '切换到白色背景' : '切换到黑色背景'}
+              className={`inline-flex items-center space-x-1.5 px-3 py-2 rounded-full border text-xs font-medium transition-all ${
+                isDark
+                  ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700'
+                  : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/70'
+              }`}
+            >
+              {isDark ? (
+                <>
+                  <Sun className="w-4 h-4 text-amber-400" />
+                  <span className="hidden sm:inline">浅色</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-4 h-4 text-indigo-600" />
+                  <span className="hidden sm:inline">深色</span>
+                </>
+              )}
             </button>
-            <button onClick={() => setIsChatOpen(true)} className={`px-5 py-2.5 text-sm font-medium rounded-full transition-all flex items-center space-x-2 ${t.primaryBtn}`}>
-              <MessageSquare className="w-4 h-4" /><span>唤醒 FlyAgent</span>
+
+            <button
+              onClick={() => setIsChatOpen(true)}
+              className={`px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center space-x-2 ${
+                isDark
+                  ? 'bg-white text-black hover:bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.12)]'
+                  : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-sm'
+              }`}
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>免费咨询 AI 助理</span>
+            </button>
+
+            <button
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              aria-label="切换导航菜单"
+              className={`md:hidden p-2.5 rounded-lg border ${
+                isDark
+                  ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white'
+                  : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-900'
+              }`}
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
+
+        {isMobileMenuOpen && (
+          <div
+            className={`md:hidden px-6 pt-4 pb-6 border-t space-y-3 text-sm font-medium mt-3 ${
+              isDark
+                ? 'border-white/5 bg-[#09090b]/95'
+                : 'border-zinc-200 bg-white/95'
+            }`}
+          >
+            {[
+              { href: '#solutions', label: '能帮您解决什么' },
+              { href: '#products', label: '核心产品服务' },
+              { href: '#geo', label: 'GEO 获客系统' },
+              { href: '#training', label: '企业实战内训' },
+              { href: '#trust', label: '为什么选我们' },
+              { href: '#contact', label: '联系合作' }
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block py-2 ${
+                  isDark ? 'text-zinc-300 hover:text-white' : 'text-zinc-700 hover:text-zinc-900'
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] -z-10"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-[120px] -z-10"></div>
-        <div className="max-w-7xl mx-auto px-6 text-center z-10 relative">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm font-medium mb-8">
-            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-            <span>MHCopilot Gateway v2.0 Online</span>
+      {/* 首屏：直击客户价值，不说技术黑话 */}
+      <section className="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+        <div
+          className={`absolute top-20 left-1/4 w-80 h-80 sm:w-96 sm:h-96 rounded-full blur-[130px] -z-10 pointer-events-none ${
+            isDark ? 'bg-indigo-600/20' : 'bg-indigo-200/50'
+          }`}
+        />
+        <div
+          className={`absolute bottom-10 right-1/4 w-80 h-80 sm:w-96 sm:h-96 rounded-full blur-[130px] -z-10 pointer-events-none ${
+            isDark ? 'bg-emerald-600/15' : 'bg-cyan-200/45'
+          }`}
+        />
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 text-center relative z-10">
+          <div
+            className={`inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-medium mb-8 ${
+              isDark
+                ? 'bg-indigo-500/10 border-indigo-500/25 text-indigo-300'
+                : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>AI 智能体架构师 • 企业 AI 商业化落地专家</span>
           </div>
-          <h1 className={`text-5xl md:text-7xl font-extrabold tracking-tight leading-tight mb-8 ${t.heading}`}>
-            构建大模型算力网关 <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">重塑数字商业生态</span>
+
+          <h1
+            className={`text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.14] mb-7 ${
+              isDark ? 'text-white' : 'text-zinc-900'
+            }`}
+          >
+            让 AI 真正帮您的企业
+            <br />
+            <span
+              className={`text-transparent bg-clip-text bg-gradient-to-r ${
+                isDark
+                  ? 'from-indigo-400 via-cyan-300 to-emerald-400'
+                  : 'from-indigo-600 via-blue-600 to-emerald-600'
+              }`}
+            >
+              降本、提效、拿业绩
+            </span>
           </h1>
-          <p className={`text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10 ${t.muted}`}>
-            您好，我是 <strong className={t.heading}>袁照洋</strong>。<br />
-            AI 智能体架构师 / AI 商业化落地推手。依托深厚的行业积淀与前瞻视野，致力于打通从高质量数据标注、底层算力聚合、海量社群运营到企业级应用落地的全链路 AI 商业闭环。
+
+          <p
+            className={`text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10 ${
+              isDark ? 'text-zinc-400' : 'text-zinc-600'
+            }`}
+          >
+            您好，我是{' '}
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
+              袁照洋（Yuan Zhaoyang）
+            </strong>
+            。
+            <br className="hidden sm:block" />
+            不讲听不懂的技术黑话，只做算得清账的商业交付。从帮品牌抢占{' '}
+            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+              AI 搜索推荐位
+            </strong>
+            、搭建{' '}
+            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+              安全靠谱的企业数字员工
+            </strong>
+            ，到{' '}
+            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+              全员实战培训
+            </strong>{' '}
+            与{' '}
+            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+              专业行业数据定制
+            </strong>
+            ，一站式帮您把 AI 变成真实生产力。
           </p>
-          <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-            <a href="#architect" className={`px-8 py-4 font-semibold rounded-full transition-all flex items-center group ${t.primaryBtn}`}>
-              查阅架构白皮书 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-14">
+            <a
+              href="#solutions"
+              className={`w-full sm:w-auto px-8 py-4 font-semibold rounded-full transition-all flex items-center justify-center group ${
+                isDark
+                  ? 'bg-white text-black hover:bg-zinc-200'
+                  : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-md'
+              }`}
+            >
+              看看能帮您解决什么问题
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
-            <a href="https://mhcopilot.com" target="_blank" rel="noreferrer" className={`px-8 py-4 border font-semibold rounded-full transition-all flex items-center ${isDark ? 'bg-zinc-900 border-zinc-800 text-white hover:border-zinc-700' : 'bg-white border-zinc-200 text-zinc-900 hover:border-zinc-300'}`}>
-              访问 MHCopilot 算力中心 <Link className={`w-4 h-4 ml-2 ${isDark ? 'text-zinc-500' : 'text-zinc-400'}`} />
-            </a>
+            <button
+              onClick={() => openChatWithPrompt('你好，我想了解一下怎么帮我们公司用 AI 降本增效？')}
+              className={`w-full sm:w-auto px-8 py-4 border font-semibold rounded-full transition-all flex items-center justify-center ${
+                isDark
+                  ? 'bg-zinc-900 border-zinc-800 text-white hover:border-indigo-500/60 hover:bg-zinc-900/80 shadow-lg'
+                  : 'bg-white border-zinc-200 text-zinc-900 hover:border-indigo-400 hover:bg-zinc-50 shadow-sm'
+              }`}
+            >
+              <Bot className={`w-4 h-4 mr-2 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`} />
+              先和 AI 助理聊 2 分钟
+            </button>
+          </div>
+
+          {/* 客户最关心的 4 个结果背书 */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            {[
+              { icon: TrendingUp, label: '> 300% 平均 ROI', sub: '以商业回报为核心标准' },
+              { icon: Zap, label: '效率提升 50-80%', sub: '真实业务场景落地提效' },
+              { icon: Award, label: '腾讯智囊团专家', sub: 'ExpertHub 权威认证' },
+              { icon: Users, label: '100 万+ 社群操盘', sub: '懂技术更懂流量与增长' }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className={`border rounded-2xl p-4 text-left flex items-center space-x-3 backdrop-blur-sm transition-colors ${
+                  isDark
+                    ? 'bg-zinc-900/60 border-white/5'
+                    : 'bg-white/90 border-zinc-200/80 shadow-xs'
+                }`}
+              >
+                <div
+                  className={`p-2.5 rounded-xl shrink-0 ${
+                    isDark ? 'bg-white/5 text-indigo-400' : 'bg-indigo-50 text-indigo-600'
+                  }`}
+                >
+                  <item.icon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className={`text-sm font-bold truncate ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                    {item.label}
+                  </div>
+                  <div className="text-xs text-zinc-500 truncate">{item.sub}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Core Architecture */}
-      <section id="architect" className={`py-24 relative ${isDark ? 'bg-[#09090b]' : 'bg-white'}`}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-16">
-            <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${t.heading}`}>核心架构矩阵 (Core Matrix)</h2>
-            <p className={`text-lg ${t.muted}`}>四大护城河：数据基石、算力中枢、商业应用与企业赋能。</p>
+      {/* 核心交互屏：痛点对号入座（客户点选自己的困扰，立即可见解法） */}
+      <section
+        id="solutions"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#0b0b0e]' : 'border-zinc-200/70 bg-zinc-50/70'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div
+              className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-4 ${
+                isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+              }`}
+            >
+              <Target className="w-3.5 h-3.5" />
+              <span>对号入座 • 10 秒找到您的解决方案</span>
+            </div>
+            <h2
+              className={`text-3xl md:text-4xl font-bold mb-4 ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              您现在最想解决哪类业务难题？
+            </h2>
+            <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              点选下方最贴近您现状的问题，直接看我们怎么帮您落地、能拿到什么结果。
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* DataDream */}
-            <div id="datadream" className={`lg:col-span-2 ${t.card} p-8 rounded-3xl hover:border-indigo-500/30 transition-all group`}>
-              <div className="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/20 text-indigo-400"><Database className="w-7 h-7" /></div>
-              <h3 className={`text-2xl font-bold mb-3 flex items-center ${t.heading}`}>DataDream <span className="ml-3 px-2 py-0.5 text-xs font-medium bg-indigo-500/20 text-indigo-300 rounded-full border border-indigo-500/30">数据底座</span></h3>
-              <p className={`leading-relaxed mb-6 ${t.muted}`}>专业领域病例标注与高质量数据处理矩阵。由省级妇幼保健院临床一线专家、医学博士及硕士领衔，组建超百人专业医药团队。</p>
-              <div className={`rounded-xl p-4 border ${isDark ? 'bg-black/30 border-zinc-800/50' : 'bg-zinc-100 border-zinc-200'}`}>
-                <p className={`text-sm ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}><strong className="text-indigo-400">实战战绩：</strong>主导国内头部医疗 AI 模型的海量病例标注工作，提供严苛的学术支撑与专业把关，为大模型微调奠定极高的数据壁垒。</p>
-              </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* 左侧：4 大客户真实痛点按钮 */}
+            <div className="lg:col-span-5 flex flex-col space-y-3">
+              {CUSTOMER_SCENARIOS.map((item, index) => {
+                const isActive = item.id === activeScenarioId;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveScenarioId(item.id)}
+                    className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                      isActive
+                        ? isDark
+                          ? 'bg-indigo-600/15 border-indigo-500/60 text-white shadow-[0_0_25px_rgba(99,102,241,0.12)]'
+                          : 'bg-indigo-50/90 border-indigo-400 text-zinc-900 shadow-sm'
+                        : isDark
+                        ? 'bg-zinc-900/60 border-zinc-800/70 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                        : 'bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300'
+                    }`}
+                  >
+                    <div className="flex items-center space-x-3.5 min-w-0">
+                      <span
+                        className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                          isActive
+                            ? 'bg-indigo-600 text-white'
+                            : isDark
+                            ? 'bg-zinc-800 text-zinc-400'
+                            : 'bg-zinc-100 text-zinc-600'
+                        }`}
+                      >
+                        0{index + 1}
+                      </span>
+                      <span className="font-semibold text-sm sm:text-base leading-snug">
+                        {item.tabLabel}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        isActive
+                          ? isDark
+                            ? 'text-indigo-400 translate-x-1'
+                            : 'text-indigo-600 translate-x-1'
+                          : isDark
+                          ? 'text-zinc-600'
+                          : 'text-zinc-400'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
-            {/* MHCopilot */}
-            <a href="https://mhcopilot.com" target="_blank" rel="noreferrer" className={`${t.card} p-8 rounded-3xl hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] transition-all group flex flex-col`}>
-              <div className="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20 text-cyan-400 group-hover:scale-110 transition-transform"><Network className="w-7 h-7" /></div>
-              <h3 className={`text-2xl font-bold mb-3 flex items-center justify-between ${t.heading}`}>MHCopilot <ArrowRight className="w-5 h-5 text-cyan-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" /></h3>
-              <p className={`leading-relaxed mb-4 flex-grow ${t.muted}`}>跨生态 LLM API 统一路由网关。打破大模型生态壁垒，将国内外顶尖大语言模型能力进行聚合与高并发调度。</p>
-              <div className="inline-flex items-center text-cyan-400 text-sm font-medium mt-auto"><Link className="w-4 h-4 mr-2" /> 访问算力中枢</div>
-            </a>
-            {/* FlyAgent */}
-            <div id="flyagent" className={`${t.card} p-8 rounded-3xl hover:border-emerald-500/30 transition-all group`}>
-              <div className="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 border border-emerald-500/20 text-emerald-400"><Bot className="w-7 h-7" /></div>
-              <h3 className={`text-2xl font-bold mb-3 ${t.heading}`}>FlyAgent</h3>
-              <p className={`leading-relaxed mb-6 ${t.muted}`}>高度定制化的垂直领域 AI 数字分身。依托 DataDream 专有数据喂养与 MHCopilot 底层算力调度，精准还原复杂业务决策链。</p>
-              <div className="flex items-center text-emerald-400 font-bold bg-emerald-500/10 px-3 py-2 rounded-lg w-fit border border-emerald-500/20"><CheckCircle2 className="w-5 h-5 mr-1" /> 核心业务全流程自动化</div>
-            </div>
-            {/* Enterprise Training */}
-            <div id="training" className={`lg:col-span-2 ${t.card} p-8 rounded-3xl hover:border-orange-500/30 transition-all group flex flex-col justify-between`}>
+
+            {/* 右侧：对应痛点的清晰解答与预期结果 */}
+            <div
+              className={`lg:col-span-7 border rounded-3xl p-7 sm:p-9 flex flex-col justify-between ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/80'
+                  : 'bg-white border-zinc-200/90 shadow-sm'
+              }`}
+            >
               <div>
-                <div className="w-14 h-14 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 border border-orange-500/20 text-orange-400"><TrendingUp className="w-7 h-7" /></div>
-                <h3 className={`text-2xl font-bold mb-3 flex items-center ${t.heading}`}>AI 商业增长引擎 <span className="ml-3 px-2 py-0.5 text-xs font-medium bg-orange-500/20 text-orange-300 rounded-full border border-orange-500/30">企业赋能</span></h3>
-                <p className={`leading-relaxed mb-6 max-w-2xl ${t.muted}`}>不谈空泛理论，只做真实交付。提供"培训 + 咨询 + 交付"三位一体的 AI 落地服务。涵盖 AI 通识、LLM 深度应用、Agent 架构设计与研发团队提效实战营。</p>
+                <div
+                  className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-6 ${
+                    isDark
+                      ? 'bg-white/5 border-white/10 text-indigo-300'
+                      : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{activeScenario.badge}</span>
+                </div>
+
+                {/* 常见困扰 */}
+                <div className="mb-6">
+                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">
+                    您的现状与困扰
+                  </div>
+                  <p
+                    className={`text-sm sm:text-base leading-relaxed border rounded-2xl p-4 ${
+                      isDark
+                        ? 'text-zinc-300 bg-black/35 border-zinc-800/70'
+                        : 'text-zinc-700 bg-zinc-50 border-zinc-200/80'
+                    }`}
+                  >
+                    {activeScenario.pain}
+                  </p>
+                </div>
+
+                {/* 我们怎么解决 */}
+                <div className="mb-6">
+                  <div
+                    className={`text-xs font-semibold uppercase tracking-wider mb-2 ${
+                      isDark ? 'text-indigo-400' : 'text-indigo-600'
+                    }`}
+                  >
+                    我们怎么帮您解决
+                  </div>
+                  <p
+                    className={`text-base sm:text-lg font-medium leading-relaxed ${
+                      isDark ? 'text-white' : 'text-zinc-900'
+                    }`}
+                  >
+                    {activeScenario.solution}
+                  </p>
+                </div>
+
+                {/* 您能拿到什么结果 */}
+                <div className="mb-8">
+                  <div
+                    className={`text-xs font-semibold uppercase tracking-wider mb-3 ${
+                      isDark ? 'text-emerald-400' : 'text-emerald-600'
+                    }`}
+                  >
+                    您能拿到的实际结果
+                  </div>
+                  <ul className="space-y-2.5">
+                    {activeScenario.outcomes.map((outcome, i) => (
+                      <li
+                        key={i}
+                        className={`flex items-start space-x-2.5 text-sm ${
+                          isDark ? 'text-zinc-300' : 'text-zinc-700'
+                        }`}
+                      >
+                        <CheckCircle2
+                          className={`w-4 h-4 mt-0.5 shrink-0 ${
+                            isDark ? 'text-emerald-400' : 'text-emerald-600'
+                          }`}
+                        />
+                        <span>{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className={`grid grid-cols-3 gap-4 border-t pt-6 mt-4 ${isDark ? 'border-zinc-800/50' : 'border-zinc-200'}`}>
-                {[['&gt;300%', '平均年化 ROI'], ['50-80%', '综合工作效率提升'], ['40%', '智能体降低人力成本']].map(([val, label], i) => (
-                  <div key={i}>
-                    <div className={`text-2xl md:text-3xl font-extrabold mb-1 ${t.heading}`} dangerouslySetInnerHTML={{ __html: val }} />
-                    <div className="text-xs text-zinc-500 font-medium">{label}</div>
+
+              {/* 底部转化按钮 */}
+              <div
+                className={`pt-5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  isDark ? 'border-zinc-800/70' : 'border-zinc-200/80'
+                }`}
+              >
+                <span className="text-xs text-zinc-500">
+                  支持免费 15 分钟需求梳理，先聊清楚再决定
+                </span>
+                <button
+                  onClick={() => openChatWithPrompt(activeScenario.prompt)}
+                  className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors inline-flex items-center justify-center space-x-2"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>{activeScenario.ctaText}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 核心产品与服务矩阵 */}
+      <section
+        id="products"
+        className={`py-24 border-t relative transition-colors ${
+          isDark ? 'bg-[#09090b] border-white/5' : 'bg-white border-zinc-200/70'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="mb-14">
+            <h2
+              className={`text-3xl md:text-4xl font-bold mb-4 ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              四大核心产品与服务
+            </h2>
+            <p className={`text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              从 AI 获客、数字员工到专业数据底座与企业实战培训，每一项都能独立落地、也可组合出击。
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* 1. ipaw 企业级数字员工工作台 - 跨两列 */}
+            <div
+              className={`lg:col-span-2 border p-7 sm:p-8 rounded-3xl transition-all flex flex-col justify-between ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/60 hover:border-indigo-500/40'
+                  : 'bg-white border-zinc-200/90 hover:border-indigo-300 shadow-sm hover:shadow-md'
+              }`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div className="flex items-center space-x-3.5">
+                    <div
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${
+                        isDark
+                          ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                          : 'bg-indigo-50 border-indigo-200 text-indigo-600'
+                      }`}
+                    >
+                      <Lock className="w-7 h-7" />
+                    </div>
+                    <div>
+                      <h3
+                        className={`text-2xl font-bold flex flex-wrap items-center gap-2.5 ${
+                          isDark ? 'text-white' : 'text-zinc-900'
+                        }`}
+                      >
+                        <span>ipaw 智能体工作台</span>
+                        <span
+                          className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
+                            isDark
+                              ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
+                              : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                          }`}
+                        >
+                          企业级数字员工底座
+                        </span>
+                      </h3>
+                      <p className="text-xs text-zinc-500 mt-1">
+                        告别玩具级 AI 脚本，真正敢用在核心业务里的数字员工系统
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <p className={`leading-relaxed mb-6 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                  很多企业不敢把 AI 接入真实业务，核心怕三件事：
+                  <strong className={isDark ? 'text-white' : 'text-zinc-900'}>
+                    数据泄密、AI 瞎操作、干活半路卡死
+                  </strong>
+                  。ipaw 工作台从底层彻底解决这三个顾虑：
+                </p>
+              </div>
+
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t ${
+                  isDark ? 'border-zinc-800/60' : 'border-zinc-200/80'
+                }`}
+              >
+                <div
+                  className={`border rounded-xl p-4 ${
+                    isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+                  }`}
+                >
+                  <div
+                    className={`text-sm font-bold mb-1 flex items-center gap-1.5 ${
+                      isDark ? 'text-white' : 'text-zinc-900'
+                    }`}
+                  >
+                    <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                    数据彻底隔离
+                  </div>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    不同客户与部门的数据物理级隔开不串门，每一步操作全程留痕可查。
+                  </p>
+                </div>
+                <div
+                  className={`border rounded-xl p-4 ${
+                    isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+                  }`}
+                >
+                  <div
+                    className={`text-sm font-bold mb-1 flex items-center gap-1.5 ${
+                      isDark ? 'text-white' : 'text-zinc-900'
+                    }`}
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
+                    关键步骤人工把关
+                  </div>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    AI 执行重要任务前先出计划，经您确认再动手，绝不越权乱发消息。
+                  </p>
+                </div>
+                <div
+                  className={`border rounded-xl p-4 ${
+                    isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+                  }`}
+                >
+                  <div
+                    className={`text-sm font-bold mb-1 flex items-center gap-1.5 ${
+                      isDark ? 'text-white' : 'text-zinc-900'
+                    }`}
+                  >
+                    <Clock className="w-4 h-4 text-cyan-500 shrink-0" />
+                    定时自动跑任务
+                  </div>
+                  <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    日报汇总、线索跟进、资料检索可设定时任务，下班也在帮您稳妥干活。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. FlyAgent 商业数字分身 */}
+            <div
+              className={`border p-7 sm:p-8 rounded-3xl transition-all flex flex-col justify-between ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/60 hover:border-emerald-500/35'
+                  : 'bg-white border-zinc-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md'
+              }`}
+            >
+              <div>
+                <div
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border ${
+                    isDark
+                      ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-600'
+                  }`}
+                >
+                  <Bot className="w-7 h-7" />
+                </div>
+                <h3
+                  className={`text-2xl font-bold mb-3 flex items-center gap-2.5 ${
+                    isDark ? 'text-white' : 'text-zinc-900'
+                  }`}
+                >
+                  <span>FlyAgent</span>
+                  <span
+                    className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
+                      isDark
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    }`}
+                  >
+                    商业数字分身
+                  </span>
+                </h3>
+                <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                  把企业里最优秀专家、销冠或老板的专业经验装进 AI，7×24 小时自动接待客户咨询、解答专业问题并推动业务流转，让核心人才分身有术。
+                </p>
+              </div>
+              <button
+                onClick={() => openChatWithPrompt('FlyAgent 数字分身适合哪些行业和岗位？')}
+                className={`inline-flex items-center text-sm font-semibold transition-colors w-fit ${
+                  isDark ? 'text-emerald-400 hover:text-emerald-300' : 'text-emerald-600 hover:text-emerald-700'
+                }`}
+              >
+                <span>了解数字分身定制</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </button>
+            </div>
+
+            {/* 3. DataDream 专业数据底座 */}
+            <div
+              className={`border p-7 sm:p-8 rounded-3xl transition-all flex flex-col justify-between ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/60 hover:border-cyan-500/35'
+                  : 'bg-white border-zinc-200/90 hover:border-cyan-300 shadow-sm hover:shadow-md'
+              }`}
+            >
+              <div>
+                <div
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 border ${
+                    isDark
+                      ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400'
+                      : 'bg-cyan-50 border-cyan-200 text-cyan-600'
+                  }`}
+                >
+                  <Database className="w-7 h-7" />
+                </div>
+                <h3
+                  className={`text-2xl font-bold mb-3 flex flex-wrap items-center gap-2.5 ${
+                    isDark ? 'text-white' : 'text-zinc-900'
+                  }`}
+                >
+                  <span>DataDream</span>
+                  <span
+                    className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
+                      isDark
+                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
+                        : 'bg-cyan-50 text-cyan-700 border-cyan-200'
+                    }`}
+                  >
+                    专业数据标注
+                  </span>
+                </h3>
+                <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                  由省级临床一线专家、医学硕博领衔超百人专业医药团队，曾主导国内头部医疗 AI 模型的海量病例标注，帮您把关专业数据质量，让行业 AI 真正懂行不胡说。
+                </p>
+              </div>
+              <button
+                onClick={() => openChatWithPrompt('我们需要专业领域数据标注，DataDream 怎么合作？')}
+                className={`inline-flex items-center text-sm font-semibold transition-colors w-fit ${
+                  isDark ? 'text-cyan-400 hover:text-cyan-300' : 'text-cyan-600 hover:text-cyan-700'
+                }`}
+              >
+                <span>咨询数据标注服务</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </button>
+            </div>
+
+            {/* 4. GEO. 工作台 - 跨两列 */}
+            <div
+              id="geo"
+              className={`lg:col-span-2 border p-7 sm:p-8 rounded-3xl transition-all flex flex-col justify-between ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/60 hover:border-purple-500/40'
+                  : 'bg-white border-zinc-200/90 hover:border-purple-300 shadow-sm hover:shadow-md'
+              }`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+                  <div className="flex items-center space-x-3.5">
+                    <div
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${
+                        isDark
+                          ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
+                          : 'bg-purple-50 border-purple-200 text-purple-600'
+                      }`}
+                    >
+                      <Globe className="w-7 h-7" />
+                    </div>
+                    <div>
+                      <h3
+                        className={`text-2xl font-bold flex flex-wrap items-center gap-2.5 ${
+                          isDark ? 'text-white' : 'text-zinc-900'
+                        }`}
+                      >
+                        <span>GEO. 工作台</span>
+                        <span
+                          className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
+                            isDark
+                              ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+                              : 'bg-purple-50 text-purple-700 border-purple-200'
+                          }`}
+                        >
+                          让 AI 主动推荐您的品牌
+                        </span>
+                      </h3>
+                      <p className="text-xs text-zinc-500 mt-1">
+                        AI 时代的新一代品牌获客与口碑监测系统
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium ${
+                      isDark
+                        ? 'bg-purple-500/10 border-purple-500/25 text-purple-300'
+                        : 'bg-purple-50 border-purple-200 text-purple-700'
+                    }`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" />
+                    <span>支持无人值守自动运行</span>
+                  </div>
+                </div>
+
+                <p
+                  className={`text-sm sm:text-base leading-relaxed mb-6 ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-600'
+                  }`}
+                >
+                  把“让 AI 认识你、信任你、推荐你”做成看得见的 4 步自动化流水线，不再盲投广告，每一条推荐效果都有真实回答和证据可查：
+                </p>
+              </div>
+
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t ${
+                  isDark ? 'border-zinc-800/60' : 'border-zinc-200/80'
+                }`}
+              >
+                {[
+                  {
+                    step: '1',
+                    bg: 'bg-blue-600',
+                    title: '确认官网，建立品牌库',
+                    desc: '校验官网身份，把您的产品优势整理成 AI 爱读、爱引用的标准资料库。'
+                  },
+                  {
+                    step: '2',
+                    bg: 'bg-indigo-600',
+                    title: '一键准备发布账号',
+                    desc: '先打通知乎等 AI 最常抓取的高权重平台，其他媒体按需接入，统一管理。'
+                  },
+                  {
+                    step: '3',
+                    bg: 'bg-purple-600',
+                    title: 'AI 自动选题写文发布',
+                    desc: '根据您的品牌资料自动策划客户常搜的选题并生成专业正文，定时分发。'
+                  },
+                  {
+                    step: '4',
+                    bg: 'bg-emerald-600',
+                    title: '监测各大 AI 真实回答',
+                    desc: '自动向主流 AI 提问并留存真实回答与引用证据，品牌曝光增长一目了然。'
+                  }
+                ].map((s) => (
+                  <div
+                    key={s.step}
+                    className={`border rounded-xl p-4 ${
+                      isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+                    }`}
+                  >
+                    <div
+                      className={`text-sm font-bold flex items-center gap-2 mb-1.5 ${
+                        isDark ? 'text-white' : 'text-zinc-900'
+                      }`}
+                    >
+                      <span
+                        className={`w-5 h-5 rounded-md ${s.bg} text-white text-[11px] font-bold flex items-center justify-center`}
+                      >
+                        {s.step}
+                      </span>
+                      {s.title}
+                    </div>
+                    <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                      {s.desc}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -195,37 +1089,287 @@ export default function App() {
         </div>
       </section>
 
-      {/* Ecosystem & Community */}
-      <section className={`py-24 border-t ${isDark ? 'border-white/5 bg-[#0c0c0e]' : 'border-zinc-200 bg-zinc-50'}`}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-start justify-between gap-16">
+      {/* 企业 AI 实战赋能与内训 */}
+      <section
+        id="training"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#0b0b0e]' : 'border-zinc-200/70 bg-zinc-50/70'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div
+            className={`border rounded-3xl p-7 sm:p-10 ${
+              isDark
+                ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/70'
+                : 'bg-white border-zinc-200/90 shadow-sm'
+            }`}
+          >
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+              <div>
+                <div
+                  className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-4 ${
+                    isDark
+                      ? 'bg-orange-500/10 border-orange-500/20 text-orange-400'
+                      : 'bg-orange-50 border-orange-200 text-orange-700'
+                  }`}
+                >
+                  <Briefcase className="w-3.5 h-3.5" />
+                  <span>培训 + 咨询 + 交付三位一体</span>
+                </div>
+                <h2
+                  className={`text-3xl md:text-4xl font-bold mb-3 ${
+                    isDark ? 'text-white' : 'text-zinc-900'
+                  }`}
+                >
+                  企业 AI 实战赋能与内训
+                </h2>
+                <p
+                  className={`max-w-2xl text-sm sm:text-base ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-600'
+                  }`}
+                >
+                  拒绝纯讲概念的“成功学”培训。直接基于贵司真实业务场景带教，确保员工学完明天就能用上，实打实帮企业省钱、提效。
+                </p>
+              </div>
+              <button
+                onClick={() => openChatWithPrompt('想了解企业 AI 实战内训的课程大纲和报价。')}
+                className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-black font-semibold text-sm transition-colors w-fit shrink-0"
+              >
+                获取企业内训方案
+              </button>
+            </div>
+
+            {/* 课程切换 */}
+            <div className="flex flex-wrap gap-2.5 mb-5">
+              {[
+                { key: 'biz', label: '全员提效实战营' },
+                { key: 'agent', label: '业务数字员工搭建' },
+                { key: 'exec', label: '老板/高管转型诊断' },
+                { key: 'dev', label: '研发团队 AI 提效' }
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveCourseTab(tab.key)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                    activeCourseTab === tab.key
+                      ? isDark
+                        ? 'bg-orange-500/20 text-orange-300 border border-orange-500/50'
+                        : 'bg-orange-50 text-orange-700 border border-orange-400'
+                      : isDark
+                      ? 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white'
+                      : 'bg-zinc-100 text-zinc-600 border border-zinc-200 hover:text-zinc-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              className={`border rounded-2xl p-6 mb-8 ${
+                isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h3 className={`text-lg font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  {trainingTracks[activeCourseTab].title}
+                </h3>
+                <span
+                  className={`text-xs font-medium px-3 py-1 rounded-full border ${
+                    isDark
+                      ? 'text-orange-400 bg-orange-500/10 border-orange-500/20'
+                      : 'text-orange-700 bg-orange-50 border-orange-200'
+                  }`}
+                >
+                  {trainingTracks[activeCourseTab].duration}
+                </span>
+              </div>
+              <p
+                className={`text-sm sm:text-base leading-relaxed ${
+                  isDark ? 'text-zinc-300' : 'text-zinc-700'
+                }`}
+              >
+                {trainingTracks[activeCourseTab].desc}
+              </p>
+            </div>
+
+            {/* 过往交付成果数字 */}
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t ${
+                isDark ? 'border-zinc-800/70' : 'border-zinc-200/80'
+              }`}
+            >
+              <div>
+                <div className={`text-3xl sm:text-4xl font-extrabold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  &gt;300%
+                </div>
+                <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                  平均年化投入回报（ROI）
+                </div>
+                <p className="text-xs text-zinc-500 mt-1">客户平均半年内收回 AI 项目投入</p>
+              </div>
+              <div>
+                <div className={`text-3xl sm:text-4xl font-extrabold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  50-80%
+                </div>
+                <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                  核心环节效率提升
+                </div>
+                <p className="text-xs text-zinc-500 mt-1">覆盖营销内容、客服接待与数据处理</p>
+              </div>
+              <div>
+                <div className={`text-3xl sm:text-4xl font-extrabold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  40%
+                </div>
+                <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                  人力运营成本下降
+                </div>
+                <p className="text-xs text-zinc-500 mt-1">用智能体替代高频重复性人工操作</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 信任背书：为什么选择袁照洋 */}
+      <section
+        id="trust"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#09090b]' : 'border-zinc-200/70 bg-white'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-14">
+            {/* 左侧：为什么靠谱 */}
             <div className="lg:w-5/12">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-mono mb-6">B2B ECOSYSTEM</div>
-              <h2 className={`text-3xl md:text-4xl font-bold mb-6 ${t.heading}`}>深耕行业，<br />链接全域商业网络</h2>
-              <p className={`text-lg leading-relaxed mb-8 ${t.muted}`}>依托长期在核心业务架构层面的深耕，与各界政企单位、核心科研机构建立了极其稳固的业务合作协议与高互信壁垒。</p>
-              <ul className="space-y-4">
-                {['主导垂直领域平台级应用落地', '打通企业级复杂业务闭环', '生态合作伙伴系统与支付结算整合', '从 0 到 1 建设企业数字化底座'].map((item, idx) => (
-                  <li key={idx} className={`flex items-center p-3 rounded-lg border ${isDark ? 'text-zinc-300 bg-zinc-900/50 border-zinc-800/50' : 'text-zinc-700 bg-white border-zinc-200'}`}>
-                    <ShieldCheck className="w-5 h-5 text-indigo-400 mr-3 shrink-0" /><span>{item}</span>
+              <div
+                className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-6 ${
+                  isDark
+                    ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                    : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                }`}
+              >
+                为什么选择与我们合作
+              </div>
+              <h2
+                className={`text-3xl md:text-4xl font-bold mb-6 leading-tight ${
+                  isDark ? 'text-white' : 'text-zinc-900'
+                }`}
+              >
+                不止懂 AI 技术，
+                <br />
+                更懂您的生意和流量
+              </h2>
+              <p
+                className={`text-base sm:text-lg leading-relaxed mb-8 ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-600'
+                }`}
+              >
+                纯技术团队往往不懂业务痛点，纯营销团队又做不出稳定系统。袁照洋长期深耕复杂企业系统建设与一线商业增长，同时受邀担任腾讯「智囊团（ExpertHub）」认证专家，能帮您把技术和商业真正拧成一股绳。
+              </p>
+              <ul className="space-y-3.5">
+                {[
+                  '说人话：把复杂 AI 拆解为老板和员工一听就懂的方案',
+                  '重结果：所有项目以提效、降本或获客转化为核心目标',
+                  '全闭环：从流量获取、系统搭建到员工培训一站配齐',
+                  '稳交付：深耕政企与大型平台实战，拒绝纸上谈兵'
+                ].map((item, idx) => (
+                  <li
+                    key={idx}
+                    className={`flex items-center text-sm sm:text-base p-3.5 rounded-xl border ${
+                      isDark
+                        ? 'text-zinc-300 bg-zinc-900/60 border-zinc-800/60'
+                        : 'text-zinc-700 bg-zinc-50 border-zinc-200/80'
+                    }`}
+                  >
+                    <ShieldCheck
+                      className={`w-5 h-5 mr-3 shrink-0 ${
+                        isDark ? 'text-indigo-400' : 'text-indigo-600'
+                      }`}
+                    />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
+
+            {/* 右侧：百万级社群与生态实战履历 */}
             <div className="lg:w-7/12 w-full flex flex-col space-y-4">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-2 w-fit">PRIVATE TRAFFIC & COMMUNITY</div>
+              <div
+                className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-2 w-fit ${
+                  isDark
+                    ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                }`}
+              >
+                真实操盘过的海量流量与行业人脉
+              </div>
+
               {[
-                { icon: Users, color: 'blue', num: '1,000,000+', title: '京东校园全国社群操盘', desc: '主导构建百万级年轻流量池，精通复杂社群矩阵的高效裂变、沉淀与海量私域运营转化模型。' },
-                { icon: Zap, color: 'cyan', num: '10,000+', title: 'AI 前沿探索者社群', desc: '聚集并运营过万名 AI 核心极客与商业玩家，打造高粘性、高活跃度的前沿技术与应用探讨生态圈。' },
-                { icon: Activity, color: 'emerald', num: '5,000+', title: '医疗健康从业者智库', desc: '深度链接五千余名核心医疗产业专业人士，沉淀具有极高商业价值与壁垒的医疗行业专属私域智库。' },
-              ].map(({ icon: Icon, color, num, title, desc }, i) => (
-                <div key={i} className={`bg-gradient-to-r border p-6 rounded-2xl flex items-center space-x-6 hover:border-${color}-500/40 transition-colors group ${isDark ? 'from-zinc-900 to-[#0c0c0e] border-zinc-800' : 'from-white to-zinc-50 border-zinc-200'}`}>
-                  <div className={`w-16 h-16 rounded-full bg-${color}-500/10 flex items-center justify-center shrink-0 border border-${color}-500/20 group-hover:scale-110 transition-transform`}>
-                    <Icon className={`w-8 h-8 text-${color}-400`} />
+                {
+                  icon: Users,
+                  num: '1,000,000',
+                  plusColor: 'text-blue-500',
+                  iconBox: isDark
+                    ? 'bg-blue-500/10 border-blue-500/20 text-blue-400'
+                    : 'bg-blue-50 border-blue-200 text-blue-600',
+                  hoverBorder: isDark ? 'hover:border-blue-500/40' : 'hover:border-blue-300',
+                  title: '京东校园全国百万社群操盘经验',
+                  desc: '亲手搭建并运营过百万级全国流量池，深谙用户裂变、私域留存与规模化变现之道。'
+                },
+                {
+                  icon: Zap,
+                  num: '10,000',
+                  plusColor: 'text-cyan-500',
+                  iconBox: isDark
+                    ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400'
+                    : 'bg-cyan-50 border-cyan-200 text-cyan-600',
+                  hoverBorder: isDark ? 'hover:border-cyan-500/40' : 'hover:border-cyan-300',
+                  title: 'AI 万人前沿探索者社群',
+                  desc: '链接过万名一线 AI 创业者、技术大牛与业务操盘手，第一时间掌握最前沿的落地打法。'
+                },
+                {
+                  icon: Activity,
+                  num: '5,000',
+                  plusColor: 'text-emerald-500',
+                  iconBox: isDark
+                    ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-600',
+                  hoverBorder: isDark ? 'hover:border-emerald-500/40' : 'hover:border-emerald-300',
+                  title: '医疗健康从业人员专属智库',
+                  desc: '深度链接五千余名核心医疗健康产业专家与从业者，具备极强的垂直行业资源整合能力。'
+                }
+              ].map((card, i) => (
+                <div
+                  key={i}
+                  className={`border p-6 rounded-2xl flex items-center space-x-5 sm:space-x-6 transition-all ${
+                    isDark
+                      ? `bg-gradient-to-r from-zinc-900 to-[#0c0c0e] border-zinc-800/80 ${card.hoverBorder}`
+                      : `bg-white border-zinc-200/90 shadow-xs hover:shadow-sm ${card.hoverBorder}`
+                  }`}
+                >
+                  <div
+                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 border ${card.iconBox}`}
+                  >
+                    <card.icon className="w-7 h-7 sm:w-8 sm:h-8" />
                   </div>
                   <div>
-                    <div className={`text-3xl font-extrabold mb-1 tracking-tight ${t.heading}`}>{num}</div>
-                    <div className={`text-sm font-bold mb-1 ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>{title}</div>
-                    <p className="text-xs text-zinc-500 leading-relaxed">{desc}</p>
+                    <div
+                      className={`text-2xl sm:text-3xl font-extrabold mb-1 tracking-tight ${
+                        isDark ? 'text-white' : 'text-zinc-900'
+                      }`}
+                    >
+                      {card.num}
+                      <span className={card.plusColor}>+</span>
+                    </div>
+                    <div
+                      className={`text-sm font-bold mb-1 ${
+                        isDark ? 'text-zinc-200' : 'text-zinc-800'
+                      }`}
+                    >
+                      {card.title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">{card.desc}</p>
                   </div>
                 </div>
               ))}
@@ -234,86 +1378,301 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className={`pt-20 pb-10 border-t ${isDark ? 'bg-[#09090b] border-zinc-800/50' : 'bg-zinc-50 border-zinc-200'}`}>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className={`grid grid-cols-1 md:grid-cols-2 gap-12 pb-16 border-b ${isDark ? 'border-zinc-800/50' : 'border-zinc-200'}`}>
+      {/* 页脚：直接、友好的合作入口 */}
+      <footer
+        id="contact"
+        className={`pt-20 pb-10 border-t transition-colors ${
+          isDark ? 'bg-[#0b0b0e] border-zinc-800/60' : 'bg-zinc-50 border-zinc-200/80'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div
+            className={`grid grid-cols-1 md:grid-cols-2 gap-12 pb-16 border-b ${
+              isDark ? 'border-zinc-800/60' : 'border-zinc-200/80'
+            }`}
+          >
             <div>
-              <div className="flex items-center space-x-2 mb-6"><Layers className="w-7 h-7 text-indigo-500" /><span className={`text-2xl font-bold tracking-tight ${t.heading}`}>ipaw<span className="text-indigo-500">.ai</span></span></div>
-              <p className={`leading-relaxed max-w-sm ${t.muted}`}>Architecting AI Gateways. Redefining Digital Ecosystems.<br />寻找数字化转型的破局点？探讨底层大模型算力的接入？期待与您建立安全连接。</p>
+              <div className="flex items-center space-x-2.5 mb-5">
+                <div
+                  className={`w-9 h-9 rounded-xl border flex items-center justify-center p-1 ${
+                    isDark ? 'bg-white/[0.04] border-white/10' : 'bg-white border-zinc-200 shadow-xs'
+                  }`}
+                >
+                  <IpawLogo className="w-7 h-7" gradId="ipaw-footer-grad" isDark={isDark} />
+                </div>
+                <span
+                  className={`text-2xl font-bold tracking-tight ${
+                    isDark ? 'text-white' : 'text-zinc-900'
+                  }`}
+                >
+                  ipaw<span className="text-indigo-500">.ai</span>
+                </span>
+              </div>
+              <h3 className={`text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                不确定 AI 从哪里切入最划算？
+              </h3>
+              <p
+                className={`leading-relaxed max-w-md text-sm sm:text-base mb-6 ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-600'
+                }`}
+              >
+                加个微信，先花 15 分钟免费聊聊您目前的业务卡点。不管最终是否合作，都能帮您理清一套可落地的 AI 提效思路。
+              </p>
+              <button
+                onClick={() => openChatWithPrompt('我想预约一次 15 分钟的免费业务沟通。')}
+                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors inline-flex items-center space-x-2"
+              >
+                <Bot className="w-4 h-4" />
+                <span>先和 AI 助理聊聊需求</span>
+              </button>
             </div>
+
             <div className="flex flex-col md:items-end">
-              <h4 className={`font-bold mb-6 tracking-widest text-sm uppercase ${t.heading}`}>Handshake Protocol (联络协议)</h4>
-              <div className="flex flex-col space-y-4 w-full md:w-auto">
+              <h4
+                className={`font-bold mb-6 tracking-wider text-sm ${
+                  isDark ? 'text-white' : 'text-zinc-900'
+                }`}
+              >
+                直接联系袁照洋
+              </h4>
+              <div className="flex flex-col space-y-3.5 w-full md:w-auto">
+                <div
+                  className={`flex items-center justify-between md:justify-end gap-3 group ${
+                    isDark ? 'text-zinc-300' : 'text-zinc-700'
+                  }`}
+                >
+                  <button
+                    onClick={handleCopyWechat}
+                    className={`inline-flex items-center space-x-2 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-mono transition-colors ${
+                      isDark
+                        ? 'bg-zinc-900 border-zinc-800 hover:border-green-500/50 text-zinc-100'
+                        : 'bg-white border-zinc-200 hover:border-green-500/60 text-zinc-800 shadow-xs'
+                    }`}
+                    title="点击复制微信号"
+                  >
+                    <span>微信: yuanzhaoyang001</span>
+                    {copiedWechat ? (
+                      <span className="inline-flex items-center text-green-500 text-xs font-sans">
+                        <Check className="w-3.5 h-3.5 mr-0.5" /> 已复制
+                      </span>
+                    ) : (
+                      <Copy className="w-3.5 h-3.5 text-zinc-400 group-hover:text-green-500" />
+                    )}
+                  </button>
+                  <div
+                    className={`p-2 border rounded-lg group-hover:border-green-500/50 transition-colors shrink-0 ${
+                      isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'
+                    }`}
+                  >
+                    <MessageCircle className="w-4 h-4 text-green-500" />
+                  </div>
+                </div>
+
                 {[
-                  { label: '微信: yuanzhaoyang001', icon: MessageCircle, color: 'green', href: null },
-                  { label: '电话: 15286902105', icon: Phone, color: 'indigo', href: 'tel:15286902105' },
-                  { label: 'yuanzhaoyang8@gmail.com', icon: Mail, color: 'red', href: 'mailto:yuanzhaoyang8@gmail.com' },
-                  { label: 'X (Twitter): @zhiguanmed', icon: Twitter, color: 'blue', href: 'https://x.com/zhiguanmed?s=21&t=NnPaCXgtDoGYW5hzeRLvkA' },
-                ].map(({ label, icon: Icon, color, href }, i) => {
-                  const inner = (
-                    <>
-                      <span className="font-mono text-sm">{label}</span>
-                      <div className={`p-2 border rounded-lg group-hover:border-${color}-500/50 transition-colors ${isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'}`}>
-                        <Icon className={`w-4 h-4 text-${color}-400`} />
-                      </div>
-                    </>
-                  );
-                  return href
-                    ? <a key={i} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={`flex items-center justify-start md:justify-end space-x-3 group transition-colors ${isDark ? 'text-zinc-300 hover:text-white' : 'text-zinc-700 hover:text-zinc-900'}`}>{inner}</a>
-                    : <div key={i} className={`flex items-center justify-start md:justify-end space-x-3 group ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>{inner}</div>;
-                })}
+                  {
+                    href: 'tel:15286902105',
+                    label: '电话: 15286902105',
+                    icon: Phone,
+                    iconColor: 'text-indigo-500',
+                    hoverBorder: 'group-hover:border-indigo-500/50',
+                    external: false
+                  },
+                  {
+                    href: 'mailto:yuanzhaoyang8@gmail.com',
+                    label: 'yuanzhaoyang8@gmail.com',
+                    icon: Mail,
+                    iconColor: 'text-red-500',
+                    hoverBorder: 'group-hover:border-red-500/50',
+                    external: false
+                  },
+                  {
+                    href: 'https://x.com/zhiguanmed?s=21&t=NnPaCXgtDoGYW5hzeRLvkA',
+                    label: 'X (Twitter): @zhiguanmed',
+                    icon: Twitter,
+                    iconColor: 'text-sky-500',
+                    hoverBorder: 'group-hover:border-sky-500/50',
+                    external: true
+                  },
+                  {
+                    href: 'https://github.com/yang98623',
+                    label: 'GitHub: @yang98623',
+                    icon: Github,
+                    iconColor: isDark ? 'text-zinc-300' : 'text-zinc-700',
+                    hoverBorder: 'group-hover:border-zinc-500',
+                    external: true
+                  }
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noreferrer' : undefined}
+                    className={`flex items-center justify-between md:justify-end gap-3 group transition-colors ${
+                      isDark ? 'text-zinc-300 hover:text-white' : 'text-zinc-700 hover:text-zinc-900'
+                    }`}
+                  >
+                    <span className="font-mono text-sm">{link.label}</span>
+                    <div
+                      className={`p-2 border rounded-lg transition-colors shrink-0 ${link.hoverBorder} ${
+                        isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'
+                      }`}
+                    >
+                      <link.icon className={`w-4 h-4 ${link.iconColor}`} />
+                    </div>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
-          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-zinc-600 text-xs font-mono">
-            <p>&copy; {new Date().getFullYear()} Yuan Zhaoyang. All rights reserved.</p>
-            <button onClick={() => setIsChatOpen(true)} className="mt-4 sm:mt-0 hover:text-indigo-400 transition-colors flex items-center">
-              <Bot className="w-3 h-3 mr-1" />Init_Agent_Session()
+
+          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-zinc-500 text-xs gap-4">
+            <p>&copy; {new Date().getFullYear()} 袁照洋 • ipaw.ai. 保留所有权利。</p>
+            <button
+              onClick={() => setIsChatOpen(true)}
+              className="hover:text-indigo-500 transition-colors flex items-center"
+            >
+              <Bot className="w-3.5 h-3.5 mr-1.5" />
+              打开 FlyAgent 在线咨询
             </button>
           </div>
         </div>
       </footer>
 
-      {/* FlyAgent Chat */}
+      {/* FlyAgent 悬浮在线咨询助手 */}
       {isChatOpen && (
-        <div className={`fixed bottom-6 right-6 w-[350px] sm:w-[400px] h-[550px] border rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden ${t.panel}`}>
-          <div className={`px-5 py-4 border-b flex justify-between items-center ${t.panelHeader}`}>
+        <div
+          className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-[calc(100vw-2rem)] sm:w-[400px] h-[560px] max-h-[82vh] border rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden ${
+            isDark ? 'bg-[#0f0f13] border-zinc-800' : 'bg-white border-zinc-200'
+          }`}
+        >
+          <div
+            className={`px-5 py-4 border-b flex justify-between items-center ${
+              isDark ? 'bg-[#18181b] border-zinc-800' : 'bg-zinc-50 border-zinc-200'
+            }`}
+          >
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-emerald-400 p-0.5">
-                <div className={`w-full h-full rounded-full flex items-center justify-center ${isDark ? 'bg-[#18181b]' : 'bg-white'}`}><Bot className={`w-4 h-4 ${isDark ? 'text-white' : 'text-zinc-900'}`} /></div>
+              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 to-emerald-400 p-0.5">
+                <div
+                  className={`w-full h-full rounded-full flex items-center justify-center ${
+                    isDark ? 'bg-[#18181b]' : 'bg-white'
+                  }`}
+                >
+                  <Bot className={`w-4 h-4 ${isDark ? 'text-white' : 'text-indigo-600'}`} />
+                </div>
               </div>
               <div>
-                <h4 className={`text-sm font-bold ${t.heading}`}>FlyAgent</h4>
-                <p className="text-[10px] text-emerald-400 flex items-center"><span className="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span>Zhaoyang's Digital Twin</p>
+                <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                  FlyAgent • 业务咨询助理
+                </h4>
+                <p
+                  className={`text-[11px] flex items-center ${
+                    isDark ? 'text-emerald-400' : 'text-emerald-600'
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse" />
+                  7×24 小时在线解答
+                </p>
               </div>
             </div>
-            <button onClick={() => setIsChatOpen(false)} className={`transition-colors text-zinc-500 ${isDark ? 'hover:text-white' : 'hover:text-zinc-900'}`}><X className="w-5 h-5" /></button>
+            <button
+              onClick={() => setIsChatOpen(false)}
+              aria-label="关闭对话窗口"
+              className={`p-1.5 transition-colors ${
+                isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-900'
+              }`}
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <div className={`flex-1 p-5 overflow-y-auto space-y-4 custom-scrollbar ${isDark ? 'bg-[#0f0f13]' : 'bg-white'}`}>
+
+          <div
+            className={`flex-1 p-4 sm:p-5 overflow-y-auto space-y-4 custom-scrollbar ${
+              isDark ? 'bg-[#0f0f13]' : 'bg-white'
+            }`}
+          >
             {chatHistory.map((msg, idx) => (
-              <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`p-3 rounded-2xl max-w-[85%] text-sm leading-relaxed ${msg.role === 'user' ? 'bg-indigo-600 text-white rounded-tr-sm' : isDark ? 'bg-[#18181b] border border-zinc-800 text-zinc-300 rounded-tl-sm' : 'bg-zinc-100 border border-zinc-200 text-zinc-700 rounded-tl-sm'}`}>
+              <div
+                key={idx}
+                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              >
+                <div
+                  className={`p-3.5 rounded-2xl max-w-[88%] text-sm leading-relaxed ${
+                    msg.role === 'user'
+                      ? 'bg-indigo-600 text-white rounded-tr-sm'
+                      : isDark
+                      ? 'bg-[#18181b] border border-zinc-800 text-zinc-200 rounded-tl-sm'
+                      : 'bg-zinc-100 border border-zinc-200 text-zinc-800 rounded-tl-sm'
+                  }`}
+                >
                   {msg.text}
                 </div>
               </div>
             ))}
+
             {isLoading && (
               <div className="flex justify-start">
-                <div className={`p-4 border rounded-2xl rounded-tl-sm flex items-center space-x-2 ${isDark ? 'bg-[#18181b] border-zinc-800' : 'bg-zinc-100 border-zinc-200'}`}>
-                  <Loader2 className="w-4 h-4 text-indigo-400 animate-spin" /><span className="text-xs text-zinc-500">Processing via MHCopilot...</span>
+                <div
+                  className={`p-3.5 border rounded-2xl rounded-tl-sm flex items-center space-x-2 ${
+                    isDark ? 'bg-[#18181b] border-zinc-800' : 'bg-zinc-100 border-zinc-200'
+                  }`}
+                >
+                  <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
+                  <span className="text-xs text-zinc-500">正在为您整理方案...</span>
                 </div>
               </div>
             )}
             <div ref={chatEndRef} className="h-1" />
           </div>
-          <div className={`p-4 border-t ${t.panelHeader}`}>
+
+          <div
+            className={`px-4 py-2.5 border-t flex gap-2 overflow-x-auto custom-scrollbar ${
+              isDark ? 'bg-[#141418] border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+            }`}
+          >
+            {QUICK_PROMPTS.map((prompt) => (
+              <button
+                key={prompt}
+                onClick={() => triggerSend(prompt)}
+                disabled={isLoading}
+                className={`px-3 py-1 rounded-full border text-xs whitespace-nowrap transition-colors shrink-0 ${
+                  isDark
+                    ? 'bg-zinc-900 border-zinc-800 hover:border-indigo-500/50 text-zinc-300 hover:text-white'
+                    : 'bg-white border-zinc-200 hover:border-indigo-400 text-zinc-700 hover:text-zinc-900'
+                }`}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className={`p-3.5 border-t ${
+              isDark ? 'bg-[#18181b] border-zinc-800' : 'bg-zinc-50 border-zinc-200'
+            }`}
+          >
             <form onSubmit={handleSendMessage} className="relative">
-              <input type="text" value={inputText} onChange={(e) => setInputText(e.target.value)}
-                placeholder="询问商业合作或架构问题..." disabled={isLoading}
-                className={`w-full border rounded-xl pl-4 pr-12 py-3 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all ${isDark ? 'bg-[#09090b] border-zinc-800 text-white' : 'bg-white border-zinc-300 text-zinc-900'}`} />
-              <button type="submit" disabled={isLoading || !inputText.trim()}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white rounded-lg transition-colors">
+              <input
+                type="text"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder="直接告诉我您想解决什么问题..."
+                disabled={isLoading}
+                className={`w-full border rounded-xl pl-4 pr-12 py-3 text-sm placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all ${
+                  isDark
+                    ? 'bg-[#09090b] border-zinc-800 text-white'
+                    : 'bg-white border-zinc-300 text-zinc-900'
+                }`}
+              />
+              <button
+                type="submit"
+                disabled={isLoading || !inputText.trim()}
+                aria-label="发送消息"
+                className={`absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors ${
+                  isDark
+                    ? 'disabled:bg-zinc-800 disabled:text-zinc-600'
+                    : 'disabled:bg-zinc-200 disabled:text-zinc-400'
+                }`}
+              >
                 <Send className="w-4 h-4" />
               </button>
             </form>
@@ -321,7 +1680,16 @@ export default function App() {
         </div>
       )}
 
-      <style dangerouslySetInnerHTML={{__html: `.custom-scrollbar::-webkit-scrollbar{width:4px}.custom-scrollbar::-webkit-scrollbar-track{background:transparent}.custom-scrollbar::-webkit-scrollbar-thumb{background-color:${isDark ? '#27272a' : '#d4d4d8'};border-radius:10px}`}} />
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            html { scroll-behavior: smooth; }
+            .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background-color: ${isDark ? '#27272a' : '#d4d4d8'}; border-radius: 10px; }
+          `
+        }}
+      />
     </div>
   );
 }
