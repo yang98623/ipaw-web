@@ -461,12 +461,6 @@ export default function App() {
               isDark ? 'text-zinc-400' : 'text-zinc-600'
             }`}
           >
-            您好，我是{' '}
-            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
-              袁照洋（Yuan Zhaoyang）
-            </strong>
-            。
-            <br className="hidden sm:block" />
             不讲听不懂的技术黑话，只做算得清账的商业交付。从帮品牌抢占{' '}
             <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
               AI 搜索推荐位
