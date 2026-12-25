@@ -227,6 +227,40 @@ const PRODUCT_SHOTS = [
   }
 ];
 
+// GEO. 工作台产品实景
+const GEO_SHOTS = [
+  {
+    id: 'overview',
+    tab: '工作台总览',
+    title: '品牌内容、发布结果与 AI 表现集中查看',
+    desc: '品牌知识、已生成内容、已发布数量与监测问题一屏掌握；AI 表现概览覆盖 Gemini、ChatGPT、DeepSeek、豆包等平台，追踪品牌提及率、官网引用率与有效回答。',
+    image: '/geo-overview.webp',
+    width: 1600,
+    height: 999,
+    alt: 'GEO. 工作台总览界面：AI 表现概览与各平台表现'
+  },
+  {
+    id: 'brand',
+    tab: '品牌知识',
+    title: '9 大知识章节，事实可核对、来源可回溯',
+    desc: '基于官网与品牌资料生成结构化知识文档：知识总览、来源、业务摘要、产品与能力、用户与场景、原子知识点、可引用事实与证据、内容建议、使用边界，确认后即可用于选题和创作。',
+    image: '/geo-brand-knowledge.webp',
+    width: 1600,
+    height: 960,
+    alt: 'GEO. 工作台品牌知识界面：结构化品牌知识库'
+  },
+  {
+    id: 'publish',
+    tab: '发布记录',
+    title: '多平台发布结果逐条可查，可重新执行',
+    desc: '知乎、CSDN、今日头条、51CTO、小红书、哔哩哔哩、X 等平台的执行结果统一记录：已发布或已存草稿待手动发布一目了然。',
+    image: '/geo-publish.webp',
+    width: 1600,
+    height: 1003,
+    alt: 'GEO. 工作台发布记录界面：各平台执行结果'
+  }
+];
+
 // 工作台内置工作技能
 const BUILTIN_SKILLS = [
   {
@@ -323,6 +357,7 @@ export default function App() {
   const [activeScenarioId, setActiveScenarioId] = useState('geo');
   const [activeCourseTab, setActiveCourseTab] = useState('biz');
   const [activeShotId, setActiveShotId] = useState(PRODUCT_SHOTS[0].id);
+  const [activeGeoShotId, setActiveGeoShotId] = useState(GEO_SHOTS[0].id);
   const [chatHistory, setChatHistory] = useState([
     {
       role: 'agent',
@@ -336,6 +371,7 @@ export default function App() {
   const activeScenario =
     CUSTOMER_SCENARIOS.find((s) => s.id === activeScenarioId) || CUSTOMER_SCENARIOS[0];
   const activeShot = PRODUCT_SHOTS.find((s) => s.id === activeShotId) || PRODUCT_SHOTS[0];
+  const activeGeoShot = GEO_SHOTS.find((s) => s.id === activeGeoShotId) || GEO_SHOTS[0];
 
   // 持久化主题偏好
   const toggleTheme = () => {
@@ -1251,6 +1287,56 @@ export default function App() {
                 >
                   「GEO. 工作台」把从品牌知识到 AI 推荐做成一条可追溯的内容生产线：品牌知识库 → 内容生产 → 多平台发布记录 → AI 监测，不再盲投广告，每一条推荐效果都有真实回答和证据可查：
                 </p>
+              </div>
+
+              {/* GEO 工作台实景 */}
+              <div
+                className={`mb-6 rounded-2xl border p-3 sm:p-4 ${
+                  isDark ? 'bg-black/40 border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
+                }`}
+              >
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {GEO_SHOTS.map((shot) => (
+                    <button
+                      key={shot.id}
+                      onClick={() => setActiveGeoShotId(shot.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                        activeGeoShotId === shot.id
+                          ? isDark
+                            ? 'bg-purple-500/20 text-purple-200 border border-purple-500/50'
+                            : 'bg-purple-50 text-purple-700 border border-purple-400'
+                          : isDark
+                          ? 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white'
+                          : 'bg-white text-zinc-600 border border-zinc-200 hover:text-zinc-900'
+                      }`}
+                    >
+                      {shot.tab}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  className={`rounded-xl overflow-hidden border ${
+                    isDark ? 'border-zinc-800 bg-[#09090b]' : 'border-zinc-200 bg-white'
+                  }`}
+                >
+                  <img
+                    src={activeGeoShot.image}
+                    alt={activeGeoShot.alt}
+                    width={activeGeoShot.width}
+                    height={activeGeoShot.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <div className="mt-3">
+                  <div className={`text-sm font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                    {activeGeoShot.title}
+                  </div>
+                  <p className={`text-xs leading-relaxed mt-1 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    {activeGeoShot.desc}
+                  </p>
+                </div>
               </div>
 
               <div
