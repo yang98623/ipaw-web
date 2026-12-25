@@ -259,7 +259,7 @@ const PLATFORM_GROUPS = [
     iconLight: 'bg-indigo-50 border-indigo-200 text-indigo-600',
     title: '工作空间与任务闭环',
     desc: '目标、执行与成果，在同一个工作空间接续。',
-    items: ['新建任务', '先整理材料', '从目标创建任务', '情景测算', '待人工处理', '执行记录', '任务成果', '交付物', '审核请求']
+    items: ['新建任务', '工作资料', '从目标创建任务', '先整理材料', '全部任务', '情景测算', '待人工处理', '执行记录', '任务成果', '交付物', '审核请求']
   },
   {
     icon: Bot,
@@ -267,7 +267,7 @@ const PLATFORM_GROUPS = [
     iconLight: 'bg-emerald-50 border-emerald-200 text-emerald-600',
     title: '数字员工与任务编排',
     desc: '配置与部署数字员工，让协作、编排与跟进自动运转。',
-    items: ['AI 员工', 'AI 记忆', 'AI 使用统计', '任务编排', '定时任务', '对话记录', '客户管理', '工作区']
+    items: ['AI 员工', 'AI 记忆', 'AI 使用统计', '任务编排', '定时任务', '对话记录', '客户管理', '工作区', '团队']
   },
   {
     icon: BookOpen,
