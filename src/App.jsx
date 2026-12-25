@@ -569,23 +569,23 @@ export default function App() {
 
           <p
             className={`text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10 ${
-              isDark ? 'text-zinc-400' : 'text-zinc-600'
+              isDark ? 'text-zinc-300' : 'text-zinc-600'
             }`}
           >
             不讲听不懂的技术黑话，只做算得清账的商业交付。从帮品牌抢占{' '}
-            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
               AI 搜索推荐位
             </strong>
             、搭建{' '}
-            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
               安全靠谱的企业数字员工
             </strong>
             ，到{' '}
-            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
               全员实战培训
             </strong>{' '}
             与{' '}
-            <strong className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
               专业行业数据定制
             </strong>
             ，一站式帮您把 AI 变成真实生产力。
