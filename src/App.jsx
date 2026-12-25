@@ -193,6 +193,40 @@ const FAQ_ITEMS = [
   }
 ];
 
+// iPaw WorkForce OS 产品实景（已去除截图中的第三方悬浮头像与账号信息）
+const PRODUCT_SHOTS = [
+  {
+    id: 'workbench',
+    tab: '工作台 · 今日工作',
+    title: '从一句话目标，到可审核、可交付的结果',
+    desc: '自然语言描述目标、补充材料，或直接选用内置工作技能；确认执行计划前不会发起执行，待人工处理、任务成果与交付物全程留痕。',
+    image: '/product-workbench.webp',
+    width: 1600,
+    height: 778,
+    alt: 'iPaw WorkForce OS 工作台首页界面'
+  },
+  {
+    id: 'overview',
+    tab: '管理后台 · 运行总览',
+    title: '系统健康、AI 资产与运营信号，一屏总览',
+    desc: '管理网关、内部调用密钥与 Rust v1 链路健康状态实时可见；数字员工、接入模型、知识资产与对话指标统一汇总，接口异常不填充虚假数据。',
+    image: '/product-admin-overview.webp',
+    width: 1600,
+    height: 720,
+    alt: 'iPaw Control Plane 运行总览界面'
+  },
+  {
+    id: 'analytics',
+    tab: '管理后台 · 经营分析',
+    title: '近 7 天运营脉搏与模型成本 trace 归因',
+    desc: '查询量、平均响应、知识覆盖率、好评率与任务 / 审核 / 交付指标持续追踪，模型费用与调用链路在同一入口核对，效果看得清、成本算得明。',
+    image: '/product-admin-analytics.webp',
+    width: 1600,
+    height: 727,
+    alt: 'iPaw Control Plane 经营分析界面'
+  }
+];
+
 // 工作台内置工作技能
 const BUILTIN_SKILLS = [
   {
@@ -288,6 +322,7 @@ export default function App() {
   const [copiedWechat, setCopiedWechat] = useState(false);
   const [activeScenarioId, setActiveScenarioId] = useState('geo');
   const [activeCourseTab, setActiveCourseTab] = useState('biz');
+  const [activeShotId, setActiveShotId] = useState(PRODUCT_SHOTS[0].id);
   const [chatHistory, setChatHistory] = useState([
     {
       role: 'agent',
@@ -300,6 +335,7 @@ export default function App() {
 
   const activeScenario =
     CUSTOMER_SCENARIOS.find((s) => s.id === activeScenarioId) || CUSTOMER_SCENARIOS[0];
+  const activeShot = PRODUCT_SHOTS.find((s) => s.id === activeShotId) || PRODUCT_SHOTS[0];
 
   // 持久化主题偏好
   const toggleTheme = () => {
@@ -1306,7 +1342,7 @@ export default function App() {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>iPaw WorkForce OS · 平台能力</span>
+              <span>iPaw WorkForce OS · 产品实景与平台能力</span>
             </div>
             <h2
               className={`text-3xl md:text-4xl font-bold mb-4 ${
@@ -1322,8 +1358,60 @@ export default function App() {
             </p>
           </div>
 
+          {/* 产品实景切换 */}
+          <div
+            className={`rounded-3xl border p-4 sm:p-6 ${
+              isDark
+                ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/70'
+                : 'bg-white border-zinc-200/90 shadow-sm'
+            }`}
+          >
+            <div className="flex flex-wrap gap-2.5 mb-4">
+              {PRODUCT_SHOTS.map((shot) => (
+                <button
+                  key={shot.id}
+                  onClick={() => setActiveShotId(shot.id)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                    activeShotId === shot.id
+                      ? isDark
+                        ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/50'
+                        : 'bg-indigo-50 text-indigo-700 border border-indigo-400'
+                      : isDark
+                      ? 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white'
+                      : 'bg-zinc-100 text-zinc-600 border border-zinc-200 hover:text-zinc-900'
+                  }`}
+                >
+                  {shot.tab}
+                </button>
+              ))}
+            </div>
+            <div
+              className={`rounded-2xl overflow-hidden border ${
+                isDark ? 'border-zinc-800/80 bg-[#09090b]' : 'border-zinc-200 bg-zinc-50'
+              }`}
+            >
+              <img
+                src={activeShot.image}
+                alt={activeShot.alt}
+                width={activeShot.width}
+                height={activeShot.height}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block"
+              />
+            </div>
+            <div className="mt-4 sm:mt-5">
+              <h3 className={`text-lg sm:text-xl font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                {activeShot.title}
+              </h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                {activeShot.desc}
+              </p>
+            </div>
+          </div>
+
           {/* 内置工作技能 */}
-          <div>
+          <div className="mt-10">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
               <Zap className="w-5 h-5 text-indigo-500 shrink-0" />
               <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
