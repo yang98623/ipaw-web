@@ -5,7 +5,8 @@ import {
   MessageSquare, X, Send, Loader2,
   CheckCircle2, Phone, Twitter, MessageCircle, Users, Zap,
   Lock, Copy, Check, Menu, Award, Sparkles, Globe,
-  Target, Briefcase, Clock, Sun, Moon, ChevronDown
+  Target, Briefcase, Clock, Sun, Moon, ChevronDown,
+  ListChecks, BookOpen, Wrench
 } from 'lucide-react';
 
 // ipaw.ai 品牌专属矢量 Logo（蓝紫渐变科技爪印 + 自适应深浅主题节点内核）
@@ -115,9 +116,9 @@ const AGENT_KNOWLEDGE = [
       '「GEO. 工作台」专门解决“客户问 AI 时搜不到您品牌”的痛点！只需 4 步：1）确认官网整理品牌知识库；2）按需准备知乎等权威平台账号；3）AI 自动选题写专业文章并发布；4）持续监测各大 AI 平台的真实回答并留存证据。系统还能定时自动运行，帮您低成本抢占 AI 推荐位。'
   },
   {
-    keywords: ['ipaw', '数字员工', '安全', '泄密', '落地', 'flyagent', '分身'],
+    keywords: ['ipaw', 'workforce', '工作台', '数字员工', '安全', '泄密', '落地', 'flyagent', '分身'],
     reply:
-      '我们的「ipaw 企业级工作台」+「FlyAgent 数字分身」专治“AI 不好用、怕泄密、怕出错”：不同客户和部门的数据彻底隔离；AI 干活前先给计划，关键操作必须经过人工确认；支持 7×24 小时自动承接咨询与定时跟进任务，帮企业平均降低 40% 的客服与重复运营成本。'
+      'iPaw WorkForce OS 是一套企业级 AI 工作台与控制面：在工作台里，用一句话描述目标即可创建任务、先整理材料，并由数字员工按计划协作；确认执行计划前不会发起执行，关键结果默认需人工审核。后台还提供数字员工与 AI 记忆、知识库与资料处理、业务定义/业务视图、技能市场、MCP 与计算服务、模型接入与费用归因、任务编排与定时任务、组织部门与角色权限、操作记录，以及运行总览和经营分析。FlyAgent 数字分身则可以把专家经验 7×24 小时复制给全团队。'
   },
   {
     keywords: ['培训', '内训', '咨询', '诊断', '课程', '怎么收费', '团队'],
@@ -185,6 +186,120 @@ const FAQ_ITEMS = [
   {
     q: '多久能看到效果？',
     a: '内训类项目通常 1-2 天即可带走可直接使用的工作流；系统类项目会根据业务复杂度分阶段交付，过往服务客户综合工作效率提升 50-80%，平均年化 ROI 超过 300%，客户平均半年内收回 AI 项目投入。'
+  },
+  {
+    q: 'iPaw WorkForce OS 包含哪些能力？',
+    a: '包含工作台与控制面两大部分：工作台支持用自然语言从目标创建任务、先整理材料、内置工作技能（材料完整性初审、竞品要点简报、运营周报草稿、失败执行分诊）、情景测算、待人工处理、执行记录、任务成果与交付物；控制面覆盖数字员工、AI 记忆、知识库、资料处理、业务定义与业务视图、技能市场、MCP 服务、计算服务、模型接入与模型费用、任务编排、定时任务、客户与工作区、组织部门与角色权限、操作记录、运行总览、经营分析与系统设置等。'
+  }
+];
+
+// iPaw WorkForce OS 产品实景（真实工作台与管理后台界面）
+const PRODUCT_SHOTS = [
+  {
+    id: 'workbench',
+    tab: '工作台 · 今日工作',
+    title: '从一句话目标，到可审核、可交付的结果',
+    desc: '自然语言描述目标、补充材料，或直接选用内置工作技能；确认执行计划前不会发起执行，待人工处理、任务成果与交付物全程留痕。',
+    image: '/product-workbench.webp',
+    width: 1600,
+    height: 778,
+    alt: 'iPaw WorkForce OS 工作台首页界面'
+  },
+  {
+    id: 'overview',
+    tab: '管理后台 · 运行总览',
+    title: '系统健康、AI 资产与运营信号，一屏总览',
+    desc: '管理网关、内部调用密钥与 Rust v1 链路健康状态实时可见；数字员工、接入模型、知识资产与对话指标统一汇总，接口异常不填充虚假数据。',
+    image: '/product-admin-overview.webp',
+    width: 1600,
+    height: 720,
+    alt: 'iPaw Control Plane 运行总览界面'
+  },
+  {
+    id: 'analytics',
+    tab: '管理后台 · 经营分析',
+    title: '近 7 天运营脉搏与模型成本 trace 归因',
+    desc: '查询量、平均响应、知识覆盖率、好评率与任务 / 审核 / 交付指标持续追踪，模型费用与调用链路在同一入口核对，效果看得清、成本算得明。',
+    image: '/product-admin-analytics.webp',
+    width: 1600,
+    height: 727,
+    alt: 'iPaw Control Plane 经营分析界面'
+  }
+];
+
+// 工作台内置工作技能
+const BUILTIN_SKILLS = [
+  {
+    name: '材料完整性初审',
+    desc: '收集材料并生成待人工确认的初审结论，适合高风险业务入口。',
+    next: '提交资料后创建任务并确认执行计划'
+  },
+  {
+    name: '竞品要点简报',
+    desc: '基于给定竞品链接 / 笔记生成结构化简报，默认需审核后定稿。',
+    next: '填写目标和资料后生成计划'
+  },
+  {
+    name: '运营周报草稿',
+    desc: '汇总本周任务 / 审核 / 交付进展，生成 draft 周报。',
+    next: '创建任务后确认计划并在审核后定稿'
+  },
+  {
+    name: '失败执行分诊',
+    desc: '针对失败 / 阻塞任务生成原因归类与下一步建议。',
+    next: '从阻塞列表选择任务查看执行摘要'
+  }
+];
+
+// 控制面能力矩阵（对应管理后台菜单）
+const PLATFORM_GROUPS = [
+  {
+    icon: ListChecks,
+    iconDark: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400',
+    iconLight: 'bg-indigo-50 border-indigo-200 text-indigo-600',
+    title: '工作空间与任务闭环',
+    desc: '目标、执行与成果，在同一个工作空间接续。',
+    items: ['新建任务', '先整理材料', '从目标创建任务', '情景测算', '待人工处理', '执行记录', '任务成果', '交付物', '审核请求']
+  },
+  {
+    icon: Bot,
+    iconDark: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
+    iconLight: 'bg-emerald-50 border-emerald-200 text-emerald-600',
+    title: '数字员工与任务编排',
+    desc: '配置与部署数字员工，让协作、编排与跟进自动运转。',
+    items: ['AI 员工', 'AI 记忆', 'AI 使用统计', '任务编排', '定时任务', '对话记录', '客户管理', '工作区']
+  },
+  {
+    icon: BookOpen,
+    iconDark: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
+    iconLight: 'bg-cyan-50 border-cyan-200 text-cyan-600',
+    title: '知识库与业务定义',
+    desc: '把散落的资料沉淀成可调用的知识资产与业务口径。',
+    items: ['知识库', '资料处理', '业务定义', '业务视图', '应用管理']
+  },
+  {
+    icon: Wrench,
+    iconDark: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
+    iconLight: 'bg-purple-50 border-purple-200 text-purple-600',
+    title: '模型、技能与工具生态',
+    desc: '多模型统一接入与成本归因，技能与工具按需挂载。',
+    items: ['模型接入', '模型费用', '技能市场', 'MCP 服务', '计算服务', '工具连接', '提示词模板', '成果检查规则']
+  },
+  {
+    icon: ShieldCheck,
+    iconDark: 'bg-amber-500/10 border-amber-500/20 text-amber-400',
+    iconLight: 'bg-amber-50 border-amber-200 text-amber-600',
+    title: '组织与权限',
+    desc: '多租户与工作区隔离，细粒度权限与全程操作记录。',
+    items: ['组织与部门', '部门成员', '员工账号', '角色与权限', '操作记录', '多租户 / 默认租户']
+  },
+  {
+    icon: Activity,
+    iconDark: 'bg-orange-500/10 border-orange-500/20 text-orange-400',
+    iconLight: 'bg-orange-50 border-orange-200 text-orange-600',
+    title: '运行与经营可观测',
+    desc: '系统健康、运营效率、模型花费与交付质量全程可查。',
+    items: ['运行总览', '经营分析', '运营活动', '运行状态', '通知公告', '菜单配置', '系统设置', '新手引导']
   }
 ];
 
@@ -207,6 +322,7 @@ export default function App() {
   const [copiedWechat, setCopiedWechat] = useState(false);
   const [activeScenarioId, setActiveScenarioId] = useState('geo');
   const [activeCourseTab, setActiveCourseTab] = useState('biz');
+  const [activeShotId, setActiveShotId] = useState(PRODUCT_SHOTS[0].id);
   const [chatHistory, setChatHistory] = useState([
     {
       role: 'agent',
@@ -219,6 +335,7 @@ export default function App() {
 
   const activeScenario =
     CUSTOMER_SCENARIOS.find((s) => s.id === activeScenarioId) || CUSTOMER_SCENARIOS[0];
+  const activeShot = PRODUCT_SHOTS.find((s) => s.id === activeShotId) || PRODUCT_SHOTS[0];
 
   // 持久化主题偏好
   const toggleTheme = () => {
@@ -424,12 +541,13 @@ export default function App() {
           </a>
 
           <div
-            className={`hidden md:flex items-center space-x-8 text-sm font-medium ${
+            className={`hidden xl:flex items-center space-x-6 text-sm font-medium whitespace-nowrap ${
               isDark ? 'text-zinc-400' : 'text-zinc-600'
             }`}
           >
             <a href="#solutions" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>能帮您解决什么</a>
             <a href="#products" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>核心产品服务</a>
+            <a href="#platform" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>平台能力</a>
             <a href="#geo" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>GEO 获客系统</a>
             <a href="#training" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>企业实战内训</a>
             <a href="#trust" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>为什么选我们</a>
@@ -480,7 +598,7 @@ export default function App() {
               aria-label="切换导航菜单"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
-              className={`md:hidden p-2.5 rounded-lg border ${
+              className={`xl:hidden p-2.5 rounded-lg border ${
                 isDark
                   ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white'
                   : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-900'
@@ -494,7 +612,7 @@ export default function App() {
         {isMobileMenuOpen && (
           <div
             id="mobile-menu"
-            className={`md:hidden px-6 pt-4 pb-6 border-t space-y-3 text-sm font-medium mt-3 ${
+            className={`xl:hidden px-6 pt-4 pb-6 border-t space-y-3 text-sm font-medium mt-3 ${
               isDark
                 ? 'border-white/5 bg-[#09090b]/95'
                 : 'border-zinc-200 bg-white/95'
@@ -503,6 +621,7 @@ export default function App() {
             {[
               { href: '#solutions', label: '能帮您解决什么' },
               { href: '#products', label: '核心产品服务' },
+              { href: '#platform', label: '平台能力' },
               { href: '#geo', label: 'GEO 获客系统' },
               { href: '#training', label: '企业实战内训' },
               { href: '#trust', label: '为什么选我们' },
@@ -886,7 +1005,7 @@ export default function App() {
                           isDark ? 'text-white' : 'text-zinc-900'
                         }`}
                       >
-                        <span>ipaw 智能体工作台</span>
+                        <span>iPaw WorkForce OS</span>
                         <span
                           className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
                             isDark
@@ -894,22 +1013,22 @@ export default function App() {
                               : 'bg-indigo-50 text-indigo-700 border-indigo-200'
                           }`}
                         >
-                          企业级数字员工底座
+                          企业级 AI 工作台与控制面
                         </span>
                       </h3>
                       <p className="text-xs text-zinc-500 mt-1">
-                        告别玩具级 AI 脚本，真正敢用在核心业务里的数字员工系统
+                        目标、执行与成果，在同一个工作空间接续
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <p className={`leading-relaxed mb-6 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
-                  很多企业不敢把 AI 接入真实业务，核心怕三件事：
+                  企业不敢把 AI 接入真实业务，往往卡在三件事：
                   <strong className={isDark ? 'text-white' : 'text-zinc-900'}>
-                    数据泄密、AI 瞎操作、干活半路卡死
+                    数据泄密、AI 瞎操作、过程不可控
                   </strong>
-                  。ipaw 工作台从底层彻底解决这三个顾虑：
+                  。iPaw WorkForce OS 用「工作台 + 控制面」彻底解决：从一句话目标生成任务计划，经人工确认后由数字员工协作执行，交付成果与审核记录全程可查。
                 </p>
               </div>
 
@@ -929,10 +1048,10 @@ export default function App() {
                     }`}
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                    数据彻底隔离
+                    多租户数据隔离
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    不同客户与部门的数据物理级隔开不串门，每一步操作全程留痕可查。
+                    客户、工作区与部门数据严格隔离，配合角色与权限、操作记录，每一步都可追溯审计。
                   </p>
                 </div>
                 <div
@@ -949,7 +1068,7 @@ export default function App() {
                     关键步骤人工把关
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    AI 执行重要任务前先出计划，经您确认再动手，绝不越权乱发消息。
+                    确认执行计划前不发起执行；待人工处理、需审核技能与成果检查规则，把风险挡在交付前。
                   </p>
                 </div>
                 <div
@@ -963,10 +1082,10 @@ export default function App() {
                     }`}
                   >
                     <Clock className="w-4 h-4 text-cyan-500 shrink-0" />
-                    定时自动跑任务
+                    运行与成本可观测
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    日报汇总、线索跟进、资料检索可设定时任务，下班也在帮您稳妥干活。
+                    运行总览监控网关与链路健康，经营分析追踪查询、响应、知识覆盖率、好评率与模型费用 trace 归因。
                   </p>
                 </div>
               </div>
@@ -1189,6 +1308,183 @@ export default function App() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* iPaw WorkForce OS 产品实景与平台能力 */}
+      <section
+        id="platform"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#0b0b0e]' : 'border-zinc-200/70 bg-zinc-50/70'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div
+              className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-4 ${
+                isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>iPaw WorkForce OS · 产品实景</span>
+            </div>
+            <h2
+              className={`text-3xl md:text-4xl font-bold mb-4 ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              不是一个聊天框，
+              <br className="hidden sm:block" />
+              而是一套可审核、可追溯的 AI 工作系统
+            </h2>
+            <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              从工作台的任务闭环，到管理后台的运行总览、经营分析与权限审计，iPaw WorkForce OS 把数字员工真正接入企业日常业务。
+            </p>
+          </div>
+
+          {/* 产品实景切换 */}
+          <div
+            className={`rounded-3xl border p-4 sm:p-6 ${
+              isDark
+                ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/70'
+                : 'bg-white border-zinc-200/90 shadow-sm'
+            }`}
+          >
+            <div className="flex flex-wrap gap-2.5 mb-4">
+              {PRODUCT_SHOTS.map((shot) => (
+                <button
+                  key={shot.id}
+                  onClick={() => setActiveShotId(shot.id)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                    activeShotId === shot.id
+                      ? isDark
+                        ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/50'
+                        : 'bg-indigo-50 text-indigo-700 border border-indigo-400'
+                      : isDark
+                      ? 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white'
+                      : 'bg-zinc-100 text-zinc-600 border border-zinc-200 hover:text-zinc-900'
+                  }`}
+                >
+                  {shot.tab}
+                </button>
+              ))}
+            </div>
+            <div
+              className={`rounded-2xl overflow-hidden border ${
+                isDark ? 'border-zinc-800/80 bg-[#09090b]' : 'border-zinc-200 bg-zinc-50'
+              }`}
+            >
+              <img
+                src={activeShot.image}
+                alt={activeShot.alt}
+                width={activeShot.width}
+                height={activeShot.height}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block"
+              />
+            </div>
+            <div className="mt-4 sm:mt-5">
+              <h3 className={`text-lg sm:text-xl font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                {activeShot.title}
+              </h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                {activeShot.desc}
+              </p>
+            </div>
+          </div>
+
+          {/* 内置工作技能 */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
+              <Zap className="w-5 h-5 text-indigo-500 shrink-0" />
+              <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                内置工作技能，开箱即可推进任务
+              </h3>
+              <span className="text-xs text-zinc-500">默认需人工审核，确认后才定稿 / 执行</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {BUILTIN_SKILLS.map((skill) => (
+                <div
+                  key={skill.name}
+                  className={`border rounded-2xl p-5 ${
+                    isDark
+                      ? 'bg-zinc-900/60 border-zinc-800/80'
+                      : 'bg-white border-zinc-200/90 shadow-xs'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                      {skill.name}
+                    </h4>
+                    <span className="px-2 py-0.5 text-[11px] font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full shrink-0">
+                      需审核
+                    </span>
+                  </div>
+                  <p className={`text-xs leading-relaxed mb-3 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    {skill.desc}
+                  </p>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    下一步：{skill.next}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 平台能力矩阵 */}
+          <div className="mt-12">
+            <div className="mb-6">
+              <h3 className={`text-2xl font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                从工作台到控制面，完整企业级能力
+              </h3>
+              <p className={`text-sm sm:text-base ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                覆盖 AI 劳动力、知识工具、业务运营、人员权限与平台治理，随业务规模平滑扩展。
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {PLATFORM_GROUPS.map((group) => (
+                <div
+                  key={group.title}
+                  className={`border rounded-3xl p-6 ${
+                    isDark
+                      ? 'bg-zinc-900/60 border-zinc-800/80'
+                      : 'bg-white border-zinc-200/90 shadow-xs'
+                  }`}
+                >
+                  <div
+                    className={`w-11 h-11 rounded-2xl border flex items-center justify-center mb-4 ${
+                      isDark ? group.iconDark : group.iconLight
+                    }`}
+                  >
+                    <group.icon className="w-5 h-5" />
+                  </div>
+                  <h4 className={`text-lg font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                    {group.title}
+                  </h4>
+                  <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                    {group.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className={`px-2.5 py-1 rounded-lg text-xs border ${
+                          isDark
+                            ? 'bg-white/[0.04] border-white/10 text-zinc-300'
+                            : 'bg-zinc-50 border-zinc-200 text-zinc-700'
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
