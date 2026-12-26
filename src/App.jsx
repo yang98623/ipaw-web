@@ -8,6 +8,7 @@ import {
   Target, Briefcase, Clock, Sun, Moon, ChevronDown,
   ListChecks, BookOpen, Wrench
 } from 'lucide-react';
+import { EN, PAGE_META } from './i18n';
 
 // ipaw.ai 品牌专属矢量 Logo（蓝紫渐变科技爪印 + 自适应深浅主题节点内核）
 function IpawLogo({ className = 'w-8 h-8', gradId = 'ipaw-logo-grad', isDark = true }) {
@@ -111,42 +112,42 @@ const CUSTOMER_SCENARIOS = [
 // 客户友好版 FlyAgent 知识库回复（全大白话、重结果）
 const AGENT_KNOWLEDGE = [
   {
-    keywords: ['geo', '搜不到', '推荐', '品牌', '获客', '知乎', '工作台'],
+    keywords: ['geo', '搜不到', '推荐', '品牌', '获客', '知乎', '工作台', 'brand', 'recommend', 'search', 'zhihu', 'visibility', 'workspace'],
     reply:
       '「GEO. 工作台」把“让 AI 认识你、信任你、推荐你”做成一条内容生产线：1）品牌知识：按知识总览、来源、业务摘要、产品与能力、用户与场景、原子知识点、可引用事实与证据、内容建议、使用边界等 9 大章节沉淀结构化知识库，事实可核对、来源可回溯；2）内容生产：基于确认后的品牌资料自动选题并生成专业正文；3）发布记录：支持知乎、CSDN、今日头条、51CTO、小红书、哔哩哔哩、X 等平台，自动发布或存草稿待手动发布，可逐条查看并重新执行；4）AI 监测：持续监测 Gemini、ChatGPT、DeepSeek、豆包等平台的真实回答，追踪品牌提及率、官网引用率与有效回答。系统还支持自动运行与账号准备，帮您低成本抢占 AI 推荐位。'
   },
   {
-    keywords: ['ipaw', 'workforce', '工作台', '数字员工', '安全', '泄密', '落地', 'flyagent', '分身'],
+    keywords: ['ipaw', 'workforce', '工作台', '数字员工', '安全', '泄密', '落地', 'flyagent', '分身', 'workspace', 'digital employee', 'secure', 'leak', 'deploy', 'twin', 'isolation'],
     reply:
       'iPaw WorkForce OS 是一套企业级 AI 工作台与控制面：在工作台里，用一句话描述目标即可创建任务、先整理材料，并由数字员工按计划协作；确认执行计划前不会发起执行，关键结果默认需人工审核。后台还提供数字员工与 AI 记忆、知识库与资料处理、业务定义/业务视图、技能市场、MCP 与计算服务、模型接入与费用归因、任务编排与定时任务、组织部门与角色权限、操作记录，以及运行总览和经营分析。FlyAgent 数字分身则可以把专家经验 7×24 小时复制给全团队。'
   },
   {
-    keywords: ['培训', '内训', '咨询', '诊断', '课程', '怎么收费', '团队'],
+    keywords: ['培训', '内训', '咨询', '诊断', '课程', '怎么收费', '团队', 'training', 'course', 'workshop', 'diagnos', 'bootcamp'],
     reply:
       '我们的企业 AI 赋能主打“学完就能用、用完能出业绩”：包含高管转型诊断、全员提效实战营、业务智能体搭建和研发提效 4 大模块。我们会先了解贵司业务痛点，带着真实案例现场实操，过往服务企业综合提效 50-80%，平均年化 ROI 超过 300%。欢迎加微信 yuanzhaoyang001 聊聊贵司团队规模，为您定制方案。'
   },
   {
-    keywords: ['datadream', '标注', '数据', '病例', '医疗', '不懂行'],
+    keywords: ['datadream', '标注', '数据', '病例', '医疗', '不懂行', 'annotation', 'label', 'medical', 'case', 'domain data'],
     reply:
       '如果通用 AI 在您的专业领域经常“胡说八道”，本质上是缺少高质量专业数据。DataDream 拥有省级临床专家、医学硕博领衔的超百人医药标注团队，能为您打造严苛质检的行业数据底座，让 AI 真正懂行、靠谱。'
   },
   {
-    keywords: ['社群', '京东', '流量', '私域', '背景', '是谁'],
+    keywords: ['社群', '京东', '流量', '私域', '背景', '是谁', 'community', 'traffic', 'background', 'who are', 'jingdong', 'jd'],
     reply:
       '袁照洋老师不仅懂 AI 产品和系统落地，也是腾讯智囊团认证专家，同时操盘过京东校园全国 100 万+ 社群、10,000+ AI 探索者社群和 5,000+ 医疗健康从业者智库。正因为既懂技术、又懂流量和业务，才能帮企业少走弯路、直接拿结果。'
   },
   {
-    keywords: ['多少钱', '价格', '报价', '费用', '收费', '预算', '周期', '多久', '贵'],
+    keywords: ['多少钱', '价格', '报价', '费用', '收费', '预算', '周期', '多久', '贵', 'price', 'pricing', 'cost', 'quote', 'budget', 'fee', 'charge', 'how much'],
     reply:
       '具体方案和报价要看您的业务场景与目标：企业内训通常按模块与天数定制，数字员工、GEO 获客与数据标注会按需求范围评估。我们可以先免费帮您做 15 分钟需求梳理，理清最值得优先落地的场景后再给出清晰方案与报价。'
   },
   {
-    keywords: ['案例', '效果', '靠谱', '信任', '为什么选', '优势', '区别', '保障'],
+    keywords: ['案例', '效果', '靠谱', '信任', '为什么选', '优势', '区别', '保障', 'case', 'result', 'trust', 'advantage', 'difference', 'roi', 'proven'],
     reply:
       '我们只做看得见结果的交付：过往服务客户综合工作效率提升 50-80%、平均年化 ROI 超过 300%，智能体可帮助降低约 40% 的重复运营人力成本。袁总还操盘过 100 万+ 社群，并担任腾讯智囊团（ExpertHub）认证专家。欢迎告诉我您的行业和场景，我帮您匹配最合适的落地思路。'
   },
   {
-    keywords: ['联系', '微信', '电话', '合作', '邮箱', '预约', '沟通'],
+    keywords: ['联系', '微信', '电话', '合作', '邮箱', '预约', '沟通', 'contact', 'wechat', 'phone', 'email', 'book', 'call', 'meeting', 'consult'],
     reply:
       '欢迎随时联系袁总做一次 15 分钟的免费业务梳理！微信号：yuanzhaoyang001（页脚可一键复制），电话：15286902105，邮箱：yuanzhaoyang8@gmail.com。'
   }
@@ -338,6 +339,32 @@ const PLATFORM_GROUPS = [
 ];
 
 export default function App() {
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('ipaw-lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+      const nav = (navigator.language || 'zh').toLowerCase();
+      return nav.startsWith('zh') ? 'zh' : 'en';
+    } catch {
+      return 'zh';
+    }
+  });
+  const isEn = lang === 'en';
+  const t = (zh) => (isEn ? EN[zh] || zh : zh);
+  const toggleLang = () => setLang((prev) => (prev === 'zh' ? 'en' : 'zh'));
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ipaw-lang', lang);
+    } catch {
+      // 忽略存储限制
+    }
+    document.documentElement.lang = isEn ? 'en' : 'zh-CN';
+    document.title = PAGE_META[lang].title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', PAGE_META[lang].description);
+  }, [lang, isEn]);
+
   const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem('ipaw-theme');
@@ -368,10 +395,46 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const chatEndRef = useRef(null);
 
+  const scenarios = CUSTOMER_SCENARIOS.map((s) => ({
+    ...s,
+    tabLabel: t(s.tabLabel),
+    badge: t(s.badge),
+    pain: t(s.pain),
+    solution: t(s.solution),
+    outcomes: s.outcomes.map((o) => t(o)),
+    ctaText: t(s.ctaText),
+    prompt: t(s.prompt)
+  }));
   const activeScenario =
-    CUSTOMER_SCENARIOS.find((s) => s.id === activeScenarioId) || CUSTOMER_SCENARIOS[0];
-  const activeShot = PRODUCT_SHOTS.find((s) => s.id === activeShotId) || PRODUCT_SHOTS[0];
-  const activeGeoShot = GEO_SHOTS.find((s) => s.id === activeGeoShotId) || GEO_SHOTS[0];
+    scenarios.find((s) => s.id === activeScenarioId) || scenarios[0];
+
+  const productShots = PRODUCT_SHOTS.map((s) => ({
+    ...s,
+    tab: t(s.tab),
+    title: t(s.title),
+    desc: t(s.desc),
+    alt: t(s.alt)
+  }));
+  const activeShot = productShots.find((s) => s.id === activeShotId) || productShots[0];
+
+  const geoShots = GEO_SHOTS.map((s) => ({
+    ...s,
+    tab: t(s.tab),
+    title: t(s.title),
+    desc: t(s.desc),
+    alt: t(s.alt)
+  }));
+  const activeGeoShot = geoShots.find((s) => s.id === activeGeoShotId) || geoShots[0];
+
+  const faqs = FAQ_ITEMS.map((item) => ({ q: t(item.q), a: t(item.a) }));
+  const quickPrompts = QUICK_PROMPTS.map((p) => t(p));
+  const builtinSkills = BUILTIN_SKILLS.map((s) => ({ name: t(s.name), desc: t(s.desc), next: t(s.next) }));
+  const platformGroups = PLATFORM_GROUPS.map((g) => ({
+    ...g,
+    title: t(g.title),
+    desc: t(g.desc),
+    items: g.items.map((it) => t(it))
+  }));
 
   // 持久化主题偏好
   const toggleTheme = () => {
@@ -470,12 +533,13 @@ export default function App() {
             messages: [
               {
                 role: 'system',
-                content:
+                content: t(
                   '你是袁照洋的数字分身 FlyAgent，运行在 iPaw.ai 平台。请用大白话、重结果地回答客户关于 GEO 品牌获客、企业数字员工（ipaw 工作台 / FlyAgent）、企业 AI 实战内训与 DataDream 专业数据标注的问题，并引导客户加微信 yuanzhaoyang001 做 15 分钟免费需求梳理。'
+                )
               },
               ...nextHistory.map((m) => ({
                 role: m.role === 'user' ? 'user' : 'assistant',
-                content: m.text
+                content: t(m.text)
               }))
             ],
             max_tokens: 500
@@ -517,24 +581,24 @@ export default function App() {
   // 企业内训四大模块（客户能立刻看懂的价值表述）
   const trainingTracks = {
     biz: {
-      title: '企业全员 AI 提效实战营',
-      duration: '1-2 天 • 面向市场/运营/行政/客服',
-      desc: '手把手带员工用 AI 搞定文案、PPT、数据分析、客服回复和日常报表，直接把每个人的工作效率拉高 50% 以上，告别“听完就忘”。'
+      title: t('企业全员 AI 提效实战营'),
+      duration: t('1-2 天 • 面向市场/运营/行政/客服'),
+      desc: t('手把手带员工用 AI 搞定文案、PPT、数据分析、客服回复和日常报表，直接把每个人的工作效率拉高 50% 以上，告别“听完就忘”。')
     },
     agent: {
-      title: '业务部门专属数字员工搭建',
-      duration: '1-2 天 • 面向业务骨干与管理者',
-      desc: '不需要懂写代码，现场带着业务骨干把公司沉淀的 SOP、产品手册和销售话术做成 7×24 小时在线的智能助手，把好经验复制给全团队。'
+      title: t('业务部门专属数字员工搭建'),
+      duration: t('1-2 天 • 面向业务骨干与管理者'),
+      desc: t('不需要懂写代码，现场带着业务骨干把公司沉淀的 SOP、产品手册和销售话术做成 7×24 小时在线的智能助手，把好经验复制给全团队。')
     },
     exec: {
-      title: '管理层 AI 转型诊断与避坑指南',
-      duration: '半天 - 1 天 • 面向老板与核心高管',
-      desc: '帮管理层看清哪些环节最值得先上 AI、怎么算清投入产出比（ROI），现场输出一份贴合贵司业务现状的 AI 落地路线图。'
+      title: t('管理层 AI 转型诊断与避坑指南'),
+      duration: t('半天 - 1 天 • 面向老板与核心高管'),
+      desc: t('帮管理层看清哪些环节最值得先上 AI、怎么算清投入产出比（ROI），现场输出一份贴合贵司业务现状的 AI 落地路线图。')
     },
     dev: {
-      title: '研发团队 AI 编程与交付提效',
-      duration: '1 天 • 面向技术与产品团队',
-      desc: '用成熟的 AI 辅助开发、自动化审查与质量把关流程，大幅缩短产品从想法到上线的时间，让小团队也能跑出大厂交付速度。'
+      title: t('研发团队 AI 编程与交付提效'),
+      duration: t('1 天 • 面向技术与产品团队'),
+      desc: t('用成熟的 AI 辅助开发、自动化审查与质量把关流程，大幅缩短产品从想法到上线的时间，让小团队也能跑出大厂交付速度。')
     }
   };
 
@@ -581,23 +645,38 @@ export default function App() {
               isDark ? 'text-zinc-400' : 'text-zinc-600'
             }`}
           >
-            <a href="#solutions" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>能帮您解决什么</a>
-            <a href="#products" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>核心产品服务</a>
-            <a href="#platform" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>平台能力</a>
-            <a href="#geo" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>GEO 获客系统</a>
-            <a href="#training" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>企业实战内训</a>
-            <a href="#trust" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>为什么选我们</a>
-            <a href="#contact" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>联系合作</a>
+            <a href="#solutions" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('能帮您解决什么')}</a>
+            <a href="#products" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('核心产品服务')}</a>
+            <a href="#platform" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('平台能力')}</a>
+            <a href="#geo" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('GEO 获客系统')}</a>
+            <a href="#training" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('企业实战内训')}</a>
+            <a href="#trust" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('为什么选我们')}</a>
+            <a href="#contact" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('联系合作')}</a>
           </div>
 
-          <div className="flex items-center space-x-2.5 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5">
+            {/* 中英文切换按钮 */}
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={t('切换语言')}
+              title={t('切换语言')}
+              className={`px-2 sm:px-2.5 py-2 rounded-full border text-xs font-semibold transition-all shrink-0 ${
+                isDark
+                  ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700'
+                  : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/70'
+              }`}
+            >
+              {isEn ? '中文' : 'EN'}
+            </button>
+
             {/* 深色 / 浅色背景切换按钮 */}
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? '切换到白色背景' : '切换到黑色背景'}
-              title={isDark ? '切换到白色背景' : '切换到黑色背景'}
-              className={`inline-flex items-center space-x-1.5 px-3 py-2 rounded-full border text-xs font-medium transition-all ${
+              aria-label={isDark ? t('切换到白色背景') : t('切换到黑色背景')}
+              title={isDark ? t('切换到白色背景') : t('切换到黑色背景')}
+              className={`inline-flex items-center space-x-1.5 px-2 sm:px-3 py-2 rounded-full border text-xs font-medium transition-all ${
                 isDark
                   ? 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700'
                   : 'bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-200/70'
@@ -606,32 +685,32 @@ export default function App() {
               {isDark ? (
                 <>
                   <Sun className="w-4 h-4 text-amber-400" />
-                  <span className="hidden sm:inline">浅色</span>
+                  <span className="hidden sm:inline">{t('浅色')}</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-4 h-4 text-indigo-600" />
-                  <span className="hidden sm:inline">深色</span>
+                  <span className="hidden sm:inline">{t('深色')}</span>
                 </>
               )}
             </button>
 
             <button
               onClick={() => setIsChatOpen(true)}
-              className={`px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center space-x-1.5 sm:space-x-2 whitespace-nowrap shrink-0 ${
+              className={`px-2.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center space-x-1.5 sm:space-x-2 whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'bg-white text-black hover:bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.12)]'
                   : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-sm'
               }`}
             >
               <MessageSquare className="w-4 h-4" />
-              <span className="hidden sm:inline">免费咨询 AI 助理</span>
-              <span className="sm:hidden">免费咨询</span>
+              <span className="hidden sm:inline">{t('免费咨询 AI 助理')}</span>
+              <span className="sm:hidden">{t('免费咨询')}</span>
             </button>
 
             <button
               onClick={() => setIsMobileMenuOpen((v) => !v)}
-              aria-label="切换导航菜单"
+              aria-label={t('切换导航菜单')}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
               className={`xl:hidden p-2.5 rounded-lg border ${
@@ -655,14 +734,14 @@ export default function App() {
             }`}
           >
             {[
-              { href: '#solutions', label: '能帮您解决什么' },
-              { href: '#products', label: '核心产品服务' },
-              { href: '#platform', label: '平台能力' },
-              { href: '#geo', label: 'GEO 获客系统' },
-              { href: '#training', label: '企业实战内训' },
-              { href: '#trust', label: '为什么选我们' },
-              { href: '#faq', label: '常见问题' },
-              { href: '#contact', label: '联系合作' }
+              { href: '#solutions', label: t('能帮您解决什么') },
+              { href: '#products', label: t('核心产品服务') },
+              { href: '#platform', label: t('平台能力') },
+              { href: '#geo', label: t('GEO 获客系统') },
+              { href: '#training', label: t('企业实战内训') },
+              { href: '#trust', label: t('为什么选我们') },
+              { href: '#faq', label: t('常见问题') },
+              { href: '#contact', label: t('联系合作') }
             ].map((link) => (
               <a
                 key={link.href}
@@ -701,7 +780,7 @@ export default function App() {
             }`}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>AI 智能体架构师 • 企业 AI 商业化落地专家</span>
+            <span>{t('AI 智能体架构师 • 企业 AI 商业化落地专家')}</span>
           </div>
 
           <h1
@@ -709,7 +788,7 @@ export default function App() {
               isDark ? 'text-white' : 'text-zinc-900'
             }`}
           >
-            让 AI 真正帮您的企业
+            {t('让 AI 真正帮您的企业')}
             <br />
             <span
               className={`text-transparent bg-clip-text bg-gradient-to-r ${
@@ -718,7 +797,7 @@ export default function App() {
                   : 'from-indigo-600 via-blue-600 to-emerald-600'
               }`}
             >
-              降本、提效、拿业绩
+              {t('降本、提效、拿业绩')}
             </span>
           </h1>
 
@@ -727,23 +806,23 @@ export default function App() {
               isDark ? 'text-zinc-300' : 'text-zinc-600'
             }`}
           >
-            不讲听不懂的技术黑话，只做算得清账的商业交付。从帮品牌抢占{' '}
+            {t('不讲听不懂的技术黑话，只做算得清账的商业交付。从帮品牌抢占')}
             <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
-              AI 搜索推荐位
+              {t('AI 搜索推荐位')}
             </strong>
-            、搭建{' '}
+            {t('、搭建')}
             <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
-              安全靠谱的企业数字员工
+              {t('安全靠谱的企业数字员工')}
             </strong>
-            ，到{' '}
+            {t('，到')}
             <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
-              全员实战培训
-            </strong>{' '}
-            与{' '}
-            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
-              专业行业数据定制
+              {t('全员实战培训')}
             </strong>
-            ，一站式帮您把 AI 变成真实生产力。
+            {t('与')}
+            <strong className={isDark ? 'text-white font-semibold' : 'text-zinc-900 font-semibold'}>
+              {t('专业行业数据定制')}
+            </strong>
+            {t('，一站式帮您把 AI 变成真实生产力。')}
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-14">
@@ -755,11 +834,11 @@ export default function App() {
                   : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-md'
               }`}
             >
-              看看能帮您解决什么问题
+              {t('看看能帮您解决什么问题')}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
             <button
-              onClick={() => openChatWithPrompt('你好，我想了解一下怎么帮我们公司用 AI 降本增效？')}
+              onClick={() => openChatWithPrompt(t('你好，我想了解一下怎么帮我们公司用 AI 降本增效？'))}
               className={`w-full sm:w-auto px-8 py-4 border font-semibold rounded-full transition-all flex items-center justify-center ${
                 isDark
                   ? 'bg-zinc-900 border-zinc-800 text-white hover:border-indigo-500/60 hover:bg-zinc-900/80 shadow-lg'
@@ -767,17 +846,17 @@ export default function App() {
               }`}
             >
               <Bot className={`w-4 h-4 mr-2 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`} />
-              先和 AI 助理聊 2 分钟
+              {t('先和 AI 助理聊 2 分钟')}
             </button>
           </div>
 
           {/* 客户最关心的 4 个结果背书 */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
             {[
-              { icon: TrendingUp, label: '> 300% 平均 ROI', sub: '以商业回报为核心标准' },
-              { icon: Zap, label: '效率提升 50-80%', sub: '真实业务场景落地提效' },
-              { icon: Award, label: '腾讯智囊团专家', sub: 'ExpertHub 权威认证' },
-              { icon: Users, label: '100 万+ 社群操盘', sub: '懂技术更懂流量与增长' }
+              { icon: TrendingUp, label: t('> 300% 平均 ROI'), sub: t('以商业回报为核心标准') },
+              { icon: Zap, label: t('效率提升 50-80%'), sub: t('真实业务场景落地提效') },
+              { icon: Award, label: t('腾讯智囊团专家'), sub: t('ExpertHub 权威认证') },
+              { icon: Users, label: t('100 万+ 社群操盘'), sub: t('懂技术更懂流量与增长') }
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -823,24 +902,24 @@ export default function App() {
               }`}
             >
               <Target className="w-3.5 h-3.5" />
-              <span>对号入座 • 10 秒找到您的解决方案</span>
+              <span>{t('对号入座 • 10 秒找到您的解决方案')}</span>
             </div>
             <h2
               className={`text-3xl md:text-4xl font-bold mb-4 ${
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
-              您现在最想解决哪类业务难题？
+              {t('您现在最想解决哪类业务难题？')}
             </h2>
             <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              点选下方最贴近您现状的问题，直接看我们怎么帮您落地、能拿到什么结果。
+              {t('点选下方最贴近您现状的问题，直接看我们怎么帮您落地、能拿到什么结果。')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* 左侧：4 大客户真实痛点按钮 */}
             <div className="lg:col-span-5 flex flex-col space-y-3">
-              {CUSTOMER_SCENARIOS.map((item, index) => {
+              {scenarios.map((item, index) => {
                 const isActive = item.id === activeScenarioId;
                 return (
                   <button
@@ -911,7 +990,7 @@ export default function App() {
                 {/* 常见困扰 */}
                 <div className="mb-6">
                   <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">
-                    您的现状与困扰
+                    {t('您的现状与困扰')}
                   </div>
                   <p
                     className={`text-sm sm:text-base leading-relaxed border rounded-2xl p-4 ${
@@ -931,7 +1010,7 @@ export default function App() {
                       isDark ? 'text-indigo-400' : 'text-indigo-600'
                     }`}
                   >
-                    我们怎么帮您解决
+                    {t('我们怎么帮您解决')}
                   </div>
                   <p
                     className={`text-base sm:text-lg font-medium leading-relaxed ${
@@ -949,7 +1028,7 @@ export default function App() {
                       isDark ? 'text-emerald-400' : 'text-emerald-600'
                     }`}
                   >
-                    您能拿到的实际结果
+                    {t('您能拿到的实际结果')}
                   </div>
                   <ul className="space-y-2.5">
                     {activeScenario.outcomes.map((outcome, i) => (
@@ -978,7 +1057,7 @@ export default function App() {
                 }`}
               >
                 <span className="text-xs text-zinc-500">
-                  支持免费 15 分钟需求梳理，先聊清楚再决定
+                  {t('支持免费 15 分钟需求梳理，先聊清楚再决定')}
                 </span>
                 <button
                   onClick={() => openChatWithPrompt(activeScenario.prompt)}
@@ -1007,10 +1086,10 @@ export default function App() {
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
-              四大核心产品与服务
+              {t('四大核心产品与服务')}
             </h2>
             <p className={`text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              从 AI 获客、数字员工到专业数据底座与企业实战培训，每一项都能独立落地、也可组合出击。
+              {t('从 AI 获客、数字员工到专业数据底座与企业实战培训，每一项都能独立落地、也可组合出击。')}
             </p>
           </div>
 
@@ -1049,22 +1128,22 @@ export default function App() {
                               : 'bg-indigo-50 text-indigo-700 border-indigo-200'
                           }`}
                         >
-                          企业级 AI 工作台与控制面
+                          {t('企业级 AI 工作台与控制面')}
                         </span>
                       </h3>
                       <p className="text-xs text-zinc-500 mt-1">
-                        目标、执行与成果，在同一个工作空间接续
+                        {t('目标、执行与成果，在同一个工作空间接续')}
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <p className={`leading-relaxed mb-6 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
-                  企业不敢把 AI 接入真实业务，往往卡在三件事：
+                  {t('企业不敢把 AI 接入真实业务，往往卡在三件事：')}
                   <strong className={isDark ? 'text-white' : 'text-zinc-900'}>
-                    数据泄密、AI 瞎操作、过程不可控
+                    {t('数据泄密、AI 瞎操作、过程不可控')}
                   </strong>
-                  。iPaw WorkForce OS 用「工作台 + 控制面」彻底解决：从一句话目标生成任务计划，经人工确认后由数字员工协作执行，交付成果与审核记录全程可查。
+                  {t('。iPaw WorkForce OS 用「工作台 + 控制面」彻底解决：从一句话目标生成任务计划，经人工确认后由数字员工协作执行，交付成果与审核记录全程可查。')}
                 </p>
               </div>
 
@@ -1084,10 +1163,10 @@ export default function App() {
                     }`}
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                    多租户数据隔离
+                    {t('多租户数据隔离')}
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    客户、工作区与部门数据严格隔离，配合角色与权限、操作记录，每一步都可追溯审计。
+                    {t('客户、工作区与部门数据严格隔离，配合角色与权限、操作记录，每一步都可追溯审计。')}
                   </p>
                 </div>
                 <div
@@ -1101,10 +1180,10 @@ export default function App() {
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                    关键步骤人工把关
+                    {t('关键步骤人工把关')}
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    确认执行计划前不发起执行；待人工处理、需审核技能与成果检查规则，把风险挡在交付前。
+                    {t('确认执行计划前不发起执行；待人工处理、需审核技能与成果检查规则，把风险挡在交付前。')}
                   </p>
                 </div>
                 <div
@@ -1118,10 +1197,10 @@ export default function App() {
                     }`}
                   >
                     <Clock className="w-4 h-4 text-cyan-500 shrink-0" />
-                    运行与成本可观测
+                    {t('运行与成本可观测')}
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    运行总览监控网关与链路健康，经营分析追踪查询、响应、知识覆盖率、好评率与模型费用 trace 归因。
+                    {t('运行总览监控网关与链路健康，经营分析追踪查询、响应、知识覆盖率、好评率与模型费用 trace 归因。')}
                   </p>
                 </div>
               </div>
@@ -1158,20 +1237,20 @@ export default function App() {
                         : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     }`}
                   >
-                    商业数字分身
+                    {t('商业数字分身')}
                   </span>
                 </h3>
                 <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                  把企业里最优秀专家、销冠或老板的专业经验装进 AI，7×24 小时自动接待客户咨询、解答专业问题并推动业务流转，让核心人才分身有术。
+                  {t('把企业里最优秀专家、销冠或老板的专业经验装进 AI，7×24 小时自动接待客户咨询、解答专业问题并推动业务流转，让核心人才分身有术。')}
                 </p>
               </div>
               <button
-                onClick={() => openChatWithPrompt('FlyAgent 数字分身适合哪些行业和岗位？')}
+                onClick={() => openChatWithPrompt(t('FlyAgent 数字分身适合哪些行业和岗位？'))}
                 className={`inline-flex items-center text-sm font-semibold transition-colors w-fit ${
                   isDark ? 'text-emerald-400 hover:text-emerald-300' : 'text-emerald-600 hover:text-emerald-700'
                 }`}
               >
-                <span>了解数字分身定制</span>
+                <span>{t('了解数字分身定制')}</span>
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </button>
             </div>
@@ -1207,20 +1286,20 @@ export default function App() {
                         : 'bg-cyan-50 text-cyan-700 border-cyan-200'
                     }`}
                   >
-                    专业数据标注
+                    {t('专业数据标注')}
                   </span>
                 </h3>
                 <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                  由省级临床一线专家、医学硕博领衔超百人专业医药团队，曾主导国内头部医疗 AI 模型的海量病例标注，帮您把关专业数据质量，让行业 AI 真正懂行不胡说。
+                  {t('由省级临床一线专家、医学硕博领衔超百人专业医药团队，曾主导国内头部医疗 AI 模型的海量病例标注，帮您把关专业数据质量，让行业 AI 真正懂行不胡说。')}
                 </p>
               </div>
               <button
-                onClick={() => openChatWithPrompt('我们需要专业领域数据标注，DataDream 怎么合作？')}
+                onClick={() => openChatWithPrompt(t('我们需要专业领域数据标注，DataDream 怎么合作？'))}
                 className={`inline-flex items-center text-sm font-semibold transition-colors w-fit ${
                   isDark ? 'text-cyan-400 hover:text-cyan-300' : 'text-cyan-600 hover:text-cyan-700'
                 }`}
               >
-                <span>咨询数据标注服务</span>
+                <span>{t('咨询数据标注服务')}</span>
                 <ArrowRight className="w-4 h-4 ml-1.5" />
               </button>
             </div>
@@ -1252,7 +1331,7 @@ export default function App() {
                           isDark ? 'text-white' : 'text-zinc-900'
                         }`}
                       >
-                        <span>GEO. 工作台</span>
+                        <span>{t('GEO. 工作台')}</span>
                         <span
                           className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${
                             isDark
@@ -1260,11 +1339,11 @@ export default function App() {
                               : 'bg-purple-50 text-purple-700 border-purple-200'
                           }`}
                         >
-                          让 AI 主动推荐您的品牌
+                          {t('让 AI 主动推荐您的品牌')}
                         </span>
                       </h3>
                       <p className="text-xs text-zinc-500 mt-1">
-                        品牌知识库 · 内容生产 · 多平台发布 · AI 可见度监测
+                        {t('品牌知识库 · 内容生产 · 多平台发布 · AI 可见度监测')}
                       </p>
                     </div>
                   </div>
@@ -1276,7 +1355,7 @@ export default function App() {
                     }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" />
-                    <span>支持无人值守自动运行</span>
+                    <span>{t('支持无人值守自动运行')}</span>
                   </div>
                 </div>
 
@@ -1285,7 +1364,7 @@ export default function App() {
                     isDark ? 'text-zinc-400' : 'text-zinc-600'
                   }`}
                 >
-                  「GEO. 工作台」把从品牌知识到 AI 推荐做成一条可追溯的内容生产线：品牌知识库 → 内容生产 → 多平台发布记录 → AI 监测，不再盲投广告，每一条推荐效果都有真实回答和证据可查：
+                  {t('「GEO. 工作台」把从品牌知识到 AI 推荐做成一条可追溯的内容生产线：品牌知识库 → 内容生产 → 多平台发布记录 → AI 监测，不再盲投广告，每一条推荐效果都有真实回答和证据可查：')}
                 </p>
               </div>
 
@@ -1296,7 +1375,7 @@ export default function App() {
                 }`}
               >
                 <div className="flex flex-wrap gap-2 mb-3">
-                  {GEO_SHOTS.map((shot) => (
+                  {geoShots.map((shot) => (
                     <button
                       key={shot.id}
                       onClick={() => setActiveGeoShotId(shot.id)}
@@ -1348,26 +1427,26 @@ export default function App() {
                   {
                     step: '1',
                     bg: 'bg-blue-600',
-                    title: '品牌知识库：沉淀可信资料',
-                    desc: '按知识总览、来源、业务摘要、产品与能力、用户与场景、原子知识点、可引用事实与证据、内容建议、使用边界 9 大章节结构化沉淀，事实可核对、来源可回溯。'
+                    title: t('品牌知识库：沉淀可信资料'),
+                    desc: t('按知识总览、来源、业务摘要、产品与能力、用户与场景、原子知识点、可引用事实与证据、内容建议、使用边界 9 大章节结构化沉淀，事实可核对、来源可回溯。')
                   },
                   {
                     step: '2',
                     bg: 'bg-indigo-600',
-                    title: '内容生产：自动选题写作',
-                    desc: '基于已确认的品牌知识自动策划客户常搜的选题并生成专业正文，草稿与正文全程保留，可随时继续编辑。'
+                    title: t('内容生产：自动选题写作'),
+                    desc: t('基于已确认的品牌知识自动策划客户常搜的选题并生成专业正文，草稿与正文全程保留，可随时继续编辑。')
                   },
                   {
                     step: '3',
                     bg: 'bg-purple-600',
-                    title: '多平台发布记录',
-                    desc: '覆盖知乎、CSDN、今日头条、51CTO、小红书、哔哩哔哩、X 等；自动发布或存草稿待手动发布，执行结果可查可重新执行。'
+                    title: t('多平台发布记录'),
+                    desc: t('覆盖知乎、CSDN、今日头条、51CTO、小红书、哔哩哔哩、X 等；自动发布或存草稿待手动发布，执行结果可查可重新执行。')
                   },
                   {
                     step: '4',
                     bg: 'bg-emerald-600',
-                    title: 'AI 监测真实回答',
-                    desc: '持续监测 Gemini、ChatGPT、DeepSeek、豆包等平台的真实回答，追踪品牌提及率、官网引用率、有效回答与各平台表现。'
+                    title: t('AI 监测真实回答'),
+                    desc: t('持续监测 Gemini、ChatGPT、DeepSeek、豆包等平台的真实回答，追踪品牌提及率、官网引用率、有效回答与各平台表现。')
                   }
                 ].map((s) => (
                   <div
@@ -1400,11 +1479,11 @@ export default function App() {
                   isDark ? 'border-zinc-800/60 text-zinc-400' : 'border-zinc-200/80 text-zinc-600'
                 }`}
               >
-                <span className="font-semibold text-zinc-500">AI 监测指标</span>
-                <span>品牌提及率</span>
-                <span>官网引用率</span>
-                <span>有效回答</span>
-                <span className="text-zinc-500">支持自动运行 · 账号准备</span>
+                <span className="font-semibold text-zinc-500">{t('AI 监测指标')}</span>
+                <span>{t('品牌提及率')}</span>
+                <span>{t('官网引用率')}</span>
+                <span>{t('有效回答')}</span>
+                <span className="text-zinc-500">{t('支持自动运行 · 账号准备')}</span>
               </div>
             </div>
           </div>
@@ -1428,19 +1507,19 @@ export default function App() {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>iPaw WorkForce OS · 产品实景与平台能力</span>
+              <span>{t('iPaw WorkForce OS · 产品实景与平台能力')}</span>
             </div>
             <h2
               className={`text-3xl md:text-4xl font-bold mb-4 ${
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
-              不是一个聊天框，
+              {t('不是一个聊天框，')}
               <br className="hidden sm:block" />
-              而是一套可审核、可追溯的 AI 工作系统
+              {t('而是一套可审核、可追溯的 AI 工作系统')}
             </h2>
             <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              从工作台的任务闭环，到管理后台的运行总览、经营分析与权限审计，iPaw WorkForce OS 把数字员工真正接入企业日常业务。
+              {t('从工作台的任务闭环，到管理后台的运行总览、经营分析与权限审计，iPaw WorkForce OS 把数字员工真正接入企业日常业务。')}
             </p>
           </div>
 
@@ -1453,7 +1532,7 @@ export default function App() {
             }`}
           >
             <div className="flex flex-wrap gap-2.5 mb-4">
-              {PRODUCT_SHOTS.map((shot) => (
+              {productShots.map((shot) => (
                 <button
                   key={shot.id}
                   onClick={() => setActiveShotId(shot.id)}
@@ -1501,12 +1580,12 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
               <Zap className="w-5 h-5 text-indigo-500 shrink-0" />
               <h3 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                内置工作技能，开箱即可推进任务
+                {t('内置工作技能，开箱即可推进任务')}
               </h3>
-              <span className="text-xs text-zinc-500">默认需人工审核，确认后才定稿 / 执行</span>
+              <span className="text-xs text-zinc-500">{t('默认需人工审核，确认后才定稿 / 执行')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {BUILTIN_SKILLS.map((skill) => (
+              {builtinSkills.map((skill) => (
                 <div
                   key={skill.name}
                   className={`border rounded-2xl p-5 ${
@@ -1520,14 +1599,14 @@ export default function App() {
                       {skill.name}
                     </h4>
                     <span className="px-2 py-0.5 text-[11px] font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded-full shrink-0">
-                      需审核
+                      {t('需审核')}
                     </span>
                   </div>
                   <p className={`text-xs leading-relaxed mb-3 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                     {skill.desc}
                   </p>
                   <p className="text-[11px] text-zinc-500 leading-relaxed">
-                    下一步：{skill.next}
+                    {t('下一步：')}{skill.next}
                   </p>
                 </div>
               ))}
@@ -1538,14 +1617,14 @@ export default function App() {
           <div className="mt-12">
             <div className="mb-6">
               <h3 className={`text-2xl font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                从工作台到控制面，完整企业级能力
+                {t('从工作台到控制面，完整企业级能力')}
               </h3>
               <p className={`text-sm sm:text-base ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                覆盖 AI 劳动力、知识工具、业务运营、人员权限与平台治理，随业务规模平滑扩展。
+                {t('覆盖 AI 劳动力、知识工具、业务运营、人员权限与平台治理，随业务规模平滑扩展。')}
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {PLATFORM_GROUPS.map((group) => (
+              {platformGroups.map((group) => (
                 <div
                   key={group.title}
                   className={`border rounded-3xl p-6 ${
@@ -1613,38 +1692,38 @@ export default function App() {
                   }`}
                 >
                   <Briefcase className="w-3.5 h-3.5" />
-                  <span>培训 + 咨询 + 交付三位一体</span>
+                  <span>{t('培训 + 咨询 + 交付三位一体')}</span>
                 </div>
                 <h2
                   className={`text-3xl md:text-4xl font-bold mb-3 ${
                     isDark ? 'text-white' : 'text-zinc-900'
                   }`}
                 >
-                  企业 AI 实战赋能与内训
+                  {t('企业 AI 实战赋能与内训')}
                 </h2>
                 <p
                   className={`max-w-2xl text-sm sm:text-base ${
                     isDark ? 'text-zinc-400' : 'text-zinc-600'
                   }`}
                 >
-                  拒绝纯讲概念的“成功学”培训。直接基于贵司真实业务场景带教，确保员工学完明天就能用上，实打实帮企业省钱、提效。
+                  {t('拒绝纯讲概念的“成功学”培训。直接基于贵司真实业务场景带教，确保员工学完明天就能用上，实打实帮企业省钱、提效。')}
                 </p>
               </div>
               <button
-                onClick={() => openChatWithPrompt('想了解企业 AI 实战内训的课程大纲和报价。')}
+                onClick={() => openChatWithPrompt(t('想了解企业 AI 实战内训的课程大纲和报价。'))}
                 className="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-black font-semibold text-sm transition-colors w-fit shrink-0"
               >
-                获取企业内训方案
+                {t('获取企业内训方案')}
               </button>
             </div>
 
             {/* 课程切换 */}
             <div className="flex flex-wrap gap-2.5 mb-5">
               {[
-                { key: 'biz', label: '全员提效实战营' },
-                { key: 'agent', label: '业务数字员工搭建' },
-                { key: 'exec', label: '老板/高管转型诊断' },
-                { key: 'dev', label: '研发团队 AI 提效' }
+                { key: 'biz', label: t('全员提效实战营') },
+                { key: 'agent', label: t('业务数字员工搭建') },
+                { key: 'exec', label: t('老板/高管转型诊断') },
+                { key: 'dev', label: t('研发团队 AI 提效') }
               ].map((tab) => (
                 <button
                   key={tab.key}
@@ -1703,27 +1782,27 @@ export default function App() {
                   &gt;300%
                 </div>
                 <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                  平均年化投入回报（ROI）
+                  {t('平均年化投入回报（ROI）')}
                 </div>
-                <p className="text-xs text-zinc-500 mt-1">客户平均半年内收回 AI 项目投入</p>
+                <p className="text-xs text-zinc-500 mt-1">{t('客户平均半年内收回 AI 项目投入')}</p>
               </div>
               <div>
                 <div className={`text-3xl sm:text-4xl font-extrabold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                   50-80%
                 </div>
                 <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                  核心环节效率提升
+                  {t('核心环节效率提升')}
                 </div>
-                <p className="text-xs text-zinc-500 mt-1">覆盖营销内容、客服接待与数据处理</p>
+                <p className="text-xs text-zinc-500 mt-1">{t('覆盖营销内容、客服接待与数据处理')}</p>
               </div>
               <div>
                 <div className={`text-3xl sm:text-4xl font-extrabold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
                   40%
                 </div>
                 <div className={`text-sm font-semibold ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
-                  人力运营成本下降
+                  {t('人力运营成本下降')}
                 </div>
-                <p className="text-xs text-zinc-500 mt-1">用智能体替代高频重复性人工操作</p>
+                <p className="text-xs text-zinc-500 mt-1">{t('用智能体替代高频重复性人工操作')}</p>
               </div>
             </div>
           </div>
@@ -1748,23 +1827,23 @@ export default function App() {
                     : 'bg-indigo-50 border-indigo-200 text-indigo-700'
                 }`}
               >
-                为什么选择与我们合作
+                {t('为什么选择与我们合作')}
               </div>
               <h2
                 className={`text-3xl md:text-4xl font-bold mb-6 leading-tight ${
                   isDark ? 'text-white' : 'text-zinc-900'
                 }`}
               >
-                不止懂 AI 技术，
+                {t('不止懂 AI 技术，')}
                 <br />
-                更懂您的生意和流量
+                {t('更懂您的生意和流量')}
               </h2>
               <p
                 className={`text-base sm:text-lg leading-relaxed mb-8 ${
                   isDark ? 'text-zinc-400' : 'text-zinc-600'
                 }`}
               >
-                纯技术团队往往不懂业务痛点，纯营销团队又做不出稳定系统。袁照洋长期深耕复杂企业系统建设与一线商业增长，同时受邀担任腾讯「智囊团（ExpertHub）」认证专家，能帮您把技术和商业真正拧成一股绳。
+                {t('纯技术团队往往不懂业务痛点，纯营销团队又做不出稳定系统。袁照洋长期深耕复杂企业系统建设与一线商业增长，同时受邀担任腾讯「智囊团（ExpertHub）」认证专家，能帮您把技术和商业真正拧成一股绳。')}
               </p>
               <ul className="space-y-3.5">
                 {[
@@ -1786,7 +1865,7 @@ export default function App() {
                         isDark ? 'text-indigo-400' : 'text-indigo-600'
                       }`}
                     />
-                    <span>{item}</span>
+                    <span>{t(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -1801,7 +1880,7 @@ export default function App() {
                     : 'bg-emerald-50 border-emerald-200 text-emerald-700'
                 }`}
               >
-                真实操盘过的海量流量与行业人脉
+                {t('真实操盘过的海量流量与行业人脉')}
               </div>
 
               {[
@@ -1866,9 +1945,9 @@ export default function App() {
                         isDark ? 'text-zinc-200' : 'text-zinc-800'
                       }`}
                     >
-                      {card.title}
+                      {t(card.title)}
                     </div>
-                    <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">{card.desc}</p>
+                    <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed">{t(card.desc)}</p>
                   </div>
                 </div>
               ))}
@@ -1894,22 +1973,22 @@ export default function App() {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>常见问题 FAQ</span>
+              <span>{t('常见问题 FAQ')}</span>
             </div>
             <h2
               className={`text-3xl md:text-4xl font-bold mb-4 ${
                 isDark ? 'text-white' : 'text-zinc-900'
               }`}
             >
-              合作前，您可能还想了解
+              {t('合作前，您可能还想了解')}
             </h2>
             <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-              没找到答案？点击导航栏「免费咨询 AI 助理」，也可以直接加微信 yuanzhaoyang001。
+              {t('没找到答案？点击导航栏「免费咨询 AI 助理」，也可以直接加微信 yuanzhaoyang001。')}
             </p>
           </div>
 
           <div className="space-y-3">
-            {FAQ_ITEMS.map((item) => (
+            {faqs.map((item) => (
               <details
                 key={item.q}
                 className={`group border rounded-2xl transition-colors ${
@@ -1974,21 +2053,21 @@ export default function App() {
                 </span>
               </div>
               <h3 className={`text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                不确定 AI 从哪里切入最划算？
+                {t('不确定 AI 从哪里切入最划算？')}
               </h3>
               <p
                 className={`leading-relaxed max-w-md text-sm sm:text-base mb-6 ${
                   isDark ? 'text-zinc-400' : 'text-zinc-600'
                 }`}
               >
-                加个微信，先花 15 分钟免费聊聊您目前的业务卡点。不管最终是否合作，都能帮您理清一套可落地的 AI 提效思路。
+                {t('加个微信，先花 15 分钟免费聊聊您目前的业务卡点。不管最终是否合作，都能帮您理清一套可落地的 AI 提效思路。')}
               </p>
               <button
-                onClick={() => openChatWithPrompt('我想预约一次 15 分钟的免费业务沟通。')}
+                onClick={() => openChatWithPrompt(t('我想预约一次 15 分钟的免费业务沟通。'))}
                 className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors inline-flex items-center space-x-2"
               >
                 <Bot className="w-4 h-4" />
-                <span>先和 AI 助理聊聊需求</span>
+                <span>{t('先和 AI 助理聊聊需求')}</span>
               </button>
 
               {/* 微信二维码：点击可放大 */}
@@ -1996,7 +2075,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsQrOpen(true)}
-                  aria-label="放大查看微信二维码"
+                  aria-label={t('放大查看微信二维码')}
                   className={`group p-2 rounded-2xl border transition-all shrink-0 cursor-zoom-in ${
                     isDark
                       ? 'bg-white border-white/20 hover:border-indigo-400/70'
@@ -2005,7 +2084,7 @@ export default function App() {
                 >
                   <img
                     src="/wechat-qr.png"
-                    alt="袁照洋微信二维码"
+                    alt={t('袁照洋微信二维码')}
                     width="160"
                     height="160"
                     loading="lazy"
@@ -2014,15 +2093,15 @@ export default function App() {
                 </button>
                 <div className="min-w-0">
                   <div className={`text-sm font-bold mb-1.5 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                    微信扫码，直接加袁总
+                    {t('微信扫码，直接加袁总')}
                   </div>
                   <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                    备注「AI 合作」优先通过
+                    {t('备注「AI 合作」优先通过')}
                     <br />
-                    或复制微信号：yuanzhaoyang001
+                    {t('或复制微信号：yuanzhaoyang001')}
                   </p>
                   <span className="mt-2 inline-block text-[11px] text-zinc-500">
-                    点击二维码可放大
+                    {t('点击二维码可放大')}
                   </span>
                 </div>
               </div>
@@ -2034,7 +2113,7 @@ export default function App() {
                   isDark ? 'text-white' : 'text-zinc-900'
                 }`}
               >
-                直接联系袁照洋
+                {t('直接联系袁照洋')}
               </h4>
               <div className="flex flex-col space-y-3.5 w-full md:w-auto">
                 <div
@@ -2049,12 +2128,12 @@ export default function App() {
                         ? 'bg-zinc-900 border-zinc-800 hover:border-green-500/50 text-zinc-100'
                         : 'bg-white border-zinc-200 hover:border-green-500/60 text-zinc-800 shadow-xs'
                     }`}
-                    title="点击复制微信号"
+                    title={t('点击复制微信号')}
                   >
-                    <span>微信: yuanzhaoyang001</span>
+                    <span>{t('微信: yuanzhaoyang001')}</span>
                     {copiedWechat ? (
                       <span className="inline-flex items-center text-green-500 text-xs font-sans">
-                        <Check className="w-3.5 h-3.5 mr-0.5" /> 已复制
+                        <Check className="w-3.5 h-3.5 mr-0.5" /> {t('已复制')}
                       </span>
                     ) : (
                       <Copy className="w-3.5 h-3.5 text-zinc-400 group-hover:text-green-500" />
@@ -2112,7 +2191,7 @@ export default function App() {
                       isDark ? 'text-zinc-300 hover:text-white' : 'text-zinc-700 hover:text-zinc-900'
                     }`}
                   >
-                    <span className="font-mono text-sm">{link.label}</span>
+                    <span className="font-mono text-sm">{t(link.label)}</span>
                     <div
                       className={`p-2 border rounded-lg transition-colors shrink-0 ${link.hoverBorder} ${
                         isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-white border-zinc-200'
@@ -2127,17 +2206,20 @@ export default function App() {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-zinc-500 text-xs gap-4">
-            <p>&copy; {new Date().getFullYear()} 袁照洋 • iPaw.ai. 保留所有权利。</p>
+            <p>
+              &copy; {new Date().getFullYear()}{' '}
+              {isEn ? 'Yuan Zhaoyang • iPaw.ai. All rights reserved.' : '袁照洋 • iPaw.ai. 保留所有权利。'}
+            </p>
             <div className="flex items-center gap-5">
               <a href="#faq" className="hover:text-indigo-500 transition-colors">
-                常见问题
+                {t('常见问题')}
               </a>
               <button
                 onClick={() => setIsChatOpen(true)}
                 className="hover:text-indigo-500 transition-colors flex items-center"
               >
                 <Bot className="w-3.5 h-3.5 mr-1.5" />
-                打开 FlyAgent 在线咨询
+                {t('打开 FlyAgent 在线咨询')}
               </button>
             </div>
           </div>
@@ -2151,7 +2233,7 @@ export default function App() {
           onClick={() => setIsQrOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="袁照洋微信二维码"
+          aria-label={t('袁照洋微信二维码')}
         >
           <div
             className={`relative rounded-3xl p-6 sm:p-8 shadow-2xl max-w-sm w-full text-center ${
@@ -2162,7 +2244,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsQrOpen(false)}
-              aria-label="关闭二维码"
+              aria-label={t('关闭二维码')}
               className={`absolute top-4 right-4 p-1.5 rounded-lg transition-colors ${
                 isDark
                   ? 'text-zinc-400 hover:text-white hover:bg-zinc-800'
@@ -2172,17 +2254,17 @@ export default function App() {
               <X className="w-5 h-5" />
             </button>
             <h3 className={`text-lg font-bold mb-1 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-              微信扫码，直接加袁照洋
+              {t('微信扫码，直接加袁照洋')}
             </h3>
-            <p className="text-xs text-zinc-500 mb-5">备注「AI 合作」优先通过</p>
+            <p className="text-xs text-zinc-500 mb-5">{t('备注「AI 合作」优先通过')}</p>
             <img
               src="/wechat-qr.png"
-              alt="袁照洋微信二维码"
+              alt={t('袁照洋微信二维码')}
               width="320"
               height="320"
               className="w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-2xl bg-white p-2 border border-zinc-200"
             />
-            <p className="text-xs text-zinc-500 mt-4 font-mono">微信号：yuanzhaoyang001</p>
+            <p className="text-xs text-zinc-500 mt-4 font-mono">{t('微信号：yuanzhaoyang001')}</p>
           </div>
         </div>
       )}
@@ -2211,7 +2293,7 @@ export default function App() {
               </div>
               <div>
                 <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                  FlyAgent • 业务咨询助理
+                  {t('FlyAgent • 业务咨询助理')}
                 </h4>
                 <p
                   className={`text-[11px] flex items-center ${
@@ -2219,13 +2301,13 @@ export default function App() {
                   }`}
                 >
                   <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse" />
-                  7×24 小时在线解答
+                  {t('7×24 小时在线解答')}
                 </p>
               </div>
             </div>
             <button
               onClick={() => setIsChatOpen(false)}
-              aria-label="关闭对话窗口"
+              aria-label={t('关闭对话窗口')}
               className={`p-1.5 transition-colors ${
                 isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-900'
               }`}
@@ -2253,7 +2335,7 @@ export default function App() {
                       : 'bg-zinc-100 border border-zinc-200 text-zinc-800 rounded-tl-sm'
                   }`}
                 >
-                  {msg.text}
+                  {t(msg.text)}
                 </div>
               </div>
             ))}
@@ -2266,7 +2348,7 @@ export default function App() {
                   }`}
                 >
                   <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
-                  <span className="text-xs text-zinc-500">正在为您整理方案...</span>
+                  <span className="text-xs text-zinc-500">{t('正在为您整理方案...')}</span>
                 </div>
               </div>
             )}
@@ -2278,7 +2360,7 @@ export default function App() {
               isDark ? 'bg-[#141418] border-zinc-800/70' : 'bg-zinc-50 border-zinc-200/80'
             }`}
           >
-            {QUICK_PROMPTS.map((prompt) => (
+            {quickPrompts.map((prompt) => (
               <button
                 key={prompt}
                 onClick={() => triggerSend(prompt)}
@@ -2304,7 +2386,7 @@ export default function App() {
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                placeholder="直接告诉我您想解决什么问题..."
+                placeholder={t('直接告诉我您想解决什么问题...')}
                 disabled={isLoading}
                 className={`w-full border rounded-xl pl-4 pr-12 py-3 text-sm placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all ${
                   isDark
@@ -2315,7 +2397,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={isLoading || !inputText.trim()}
-                aria-label="发送消息"
+                aria-label={t('发送消息')}
                 className={`absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors ${
                   isDark
                     ? 'disabled:bg-zinc-800 disabled:text-zinc-600'
