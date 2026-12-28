@@ -518,7 +518,7 @@ export default function App() {
     tag: t(c.tag),
     desc: t(c.desc),
     highlights: c.highlights.map((h) => t(h)),
-    shots: c.shots.map((s) => ({ ...s, caption: t(s.caption) }))
+    shots: c.shots.map((s) => ({ ...s, src: `${s.src}?v=2`, caption: t(s.caption) }))
   }));
   const activeCase = cases.find((c) => c.id === activeCaseId) || cases[0];
   const activeLightboxCase = lightbox ? cases.find((c) => c.id === lightbox.caseId) : null;
