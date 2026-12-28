@@ -338,6 +338,81 @@ const PLATFORM_GROUPS = [
   }
 ];
 
+// 项目案例（截图均已脱敏打码）
+const CASES = [
+  {
+    id: 'procurement',
+    name: '智能采购与补货决策平台',
+    tag: '连锁药房 · 采购决策',
+    desc: '基于多门店近 180 天销量、当前库存与在途数据预测未来需求，按覆盖周期、提前期与安全库存自动给出补货缺口、采购建议与商品 / 门店分析。',
+    highlights: ['采购建议 / 补货缺口 / 智能采购', '总览分析 / 商品分析 / 门店看板', '支持参数调整、CSV 导出与采购计划'],
+    shots: [
+      { src: '/cases/case-01.webp', caption: '采购建议', w: 1600, h: 894 },
+      { src: '/cases/case-02.webp', caption: '补货缺口', w: 1600, h: 900 },
+      { src: '/cases/case-03.webp', caption: '智能采购', w: 1600, h: 900 },
+      { src: '/cases/case-04.webp', caption: '总览分析', w: 1600, h: 900 },
+      { src: '/cases/case-05.webp', caption: '商品分析', w: 1600, h: 898 },
+      { src: '/cases/case-06.webp', caption: '门店看板', w: 1600, h: 897 }
+    ]
+  },
+  {
+    id: 'crm',
+    name: '医药往来 CRM',
+    tag: '医药流通 · 客户与合规',
+    desc: '面向医药流通企业的往来单位、资质证照与合同返利管理，证照到期自动进入预警中心，并覆盖品种主数据、商机、拜访、客诉与报表统计。',
+    highlights: ['单位档案 / 资质证照 / 品种主数据', '合同协议 / 商机管理 / 拜访跟进', 'GSP 效期预警与报表统计'],
+    shots: [
+      { src: '/cases/case-07.webp', caption: '工作台', w: 1600, h: 798 },
+      { src: '/cases/case-08.webp', caption: '单位档案', w: 1600, h: 816 },
+      { src: '/cases/case-09.webp', caption: '资质证照', w: 1600, h: 783 },
+      { src: '/cases/case-10.webp', caption: '品种主数据', w: 1600, h: 753 },
+      { src: '/cases/case-11.webp', caption: '合同协议', w: 1600, h: 758 },
+      { src: '/cases/case-12.webp', caption: '商机管理', w: 1600, h: 770 },
+      { src: '/cases/case-13.webp', caption: '报表统计', w: 1600, h: 764 }
+    ]
+  },
+  {
+    id: 'fulfillment',
+    name: '药采履约台',
+    tag: '药店采购 · 履约运营',
+    desc: '围绕采购单、出库与入库的全链路履约监控，实时呈现及时率、异常待办、履约单明细以及仓库和供应商履约表现。',
+    highlights: ['履约总览 / 异常待办', '采购履约单全链路明细', '履约分析（仓库 / 供应商）'],
+    shots: [
+      { src: '/cases/case-14.webp', caption: '履约总览', w: 1600, h: 898 },
+      { src: '/cases/case-15.webp', caption: '异常待办', w: 1600, h: 908 },
+      { src: '/cases/case-16.webp', caption: '履约单', w: 1600, h: 898 },
+      { src: '/cases/case-17.webp', caption: '履约分析', w: 1600, h: 895 }
+    ]
+  },
+  {
+    id: 'operations',
+    name: '睿择健康 · 业务运营中心',
+    tag: '互联网医疗 · 数据运营',
+    desc: '覆盖线上购药与互联网医院业务的数据运营后台：经营总览、订单管理、问诊管理、理赔管理、用户运营台、用户分群与标签体系。',
+    highlights: ['经营总览 / 订单管理', '问诊管理 / 理赔管理', '用户运营台 / 用户分群 / 标签体系'],
+    shots: [
+      { src: '/cases/case-18.webp', caption: '经营总览', w: 1600, h: 897 },
+      { src: '/cases/case-19.webp', caption: '订单管理', w: 1600, h: 892 },
+      { src: '/cases/case-20.webp', caption: '问诊管理', w: 1600, h: 896 },
+      { src: '/cases/case-21.webp', caption: '理赔管理', w: 1600, h: 896 },
+      { src: '/cases/case-22.webp', caption: '用户运营台', w: 1600, h: 900 },
+      { src: '/cases/case-23.webp', caption: '用户分群', w: 1600, h: 896 },
+      { src: '/cases/case-24.webp', caption: '标签体系', w: 1600, h: 898 }
+    ]
+  },
+  {
+    id: 'price-workbench',
+    name: '京东查价工作台',
+    tag: '电商运营 · 价格采集',
+    desc: '从 Excel 商品表导入、链接预检到逐项授权查价与结果复核的查价工作台，保留来源与完整执行记录，异常可追溯。',
+    highlights: ['导入 Excel 与链接预检', '逐项授权查价，费用先确认', '复核并另存，字段有来源'],
+    shots: [
+      { src: '/cases/case-25.webp', caption: '新建查价任务', w: 1600, h: 897 },
+      { src: '/cases/case-26.webp', caption: '任务详情', w: 1600, h: 897 }
+    ]
+  }
+];
+
 export default function App() {
   const [lang, setLang] = useState(() => {
     try {
@@ -385,6 +460,8 @@ export default function App() {
   const [activeCourseTab, setActiveCourseTab] = useState('biz');
   const [activeShotId, setActiveShotId] = useState(PRODUCT_SHOTS[0].id);
   const [activeGeoShotId, setActiveGeoShotId] = useState(GEO_SHOTS[0].id);
+  const [activeCaseId, setActiveCaseId] = useState(CASES[0].id);
+  const [lightbox, setLightbox] = useState(null);
   const [chatHistory, setChatHistory] = useState([
     {
       role: 'agent',
@@ -435,6 +512,16 @@ export default function App() {
     desc: t(g.desc),
     items: g.items.map((it) => t(it))
   }));
+  const cases = CASES.map((c) => ({
+    ...c,
+    name: t(c.name),
+    tag: t(c.tag),
+    desc: t(c.desc),
+    highlights: c.highlights.map((h) => t(h)),
+    shots: c.shots.map((s) => ({ ...s, caption: t(s.caption) }))
+  }));
+  const activeCase = cases.find((c) => c.id === activeCaseId) || cases[0];
+  const activeLightboxCase = lightbox ? cases.find((c) => c.id === lightbox.caseId) : null;
 
   // 持久化主题偏好
   const toggleTheme = () => {
@@ -472,6 +559,22 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // 案例大图键盘导航
+  useEffect(() => {
+    if (!lightbox || !activeLightboxCase) return;
+    const count = activeLightboxCase.shots.length;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+      else if (e.key === 'ArrowRight') {
+        setLightbox((p) => (p ? { ...p, index: (p.index + 1) % count } : p));
+      } else if (e.key === 'ArrowLeft') {
+        setLightbox((p) => (p ? { ...p, index: (p.index - 1 + count) % count } : p));
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [lightbox, activeLightboxCase]);
 
   // 一键复制微信号（含旧浏览器降级方案）
   const handleCopyWechat = async () => {
@@ -641,13 +744,14 @@ export default function App() {
           </a>
 
           <div
-            className={`hidden xl:flex items-center space-x-6 text-sm font-medium whitespace-nowrap ${
+            className={`hidden xl:flex items-center space-x-5 text-sm font-medium whitespace-nowrap ${
               isDark ? 'text-zinc-400' : 'text-zinc-600'
             }`}
           >
             <a href="#solutions" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('能帮您解决什么')}</a>
             <a href="#products" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('核心产品服务')}</a>
             <a href="#platform" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('平台能力')}</a>
+            <a href="#cases" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('项目案例')}</a>
             <a href="#geo" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('GEO 获客系统')}</a>
             <a href="#training" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('企业实战内训')}</a>
             <a href="#trust" className={isDark ? 'hover:text-white transition-colors' : 'hover:text-zinc-900 transition-colors'}>{t('为什么选我们')}</a>
@@ -737,6 +841,7 @@ export default function App() {
               { href: '#solutions', label: t('能帮您解决什么') },
               { href: '#products', label: t('核心产品服务') },
               { href: '#platform', label: t('平台能力') },
+              { href: '#cases', label: t('项目案例') },
               { href: '#geo', label: t('GEO 获客系统') },
               { href: '#training', label: t('企业实战内训') },
               { href: '#trust', label: t('为什么选我们') },
@@ -1667,6 +1772,166 @@ export default function App() {
         </div>
       </section>
 
+      {/* 项目案例 */}
+      <section
+        id="cases"
+        className={`py-24 border-t transition-colors ${
+          isDark ? 'border-white/5 bg-[#09090b]' : 'border-zinc-200/70 bg-white'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div
+              className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full border text-xs font-medium mb-4 ${
+                isDark
+                  ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+              }`}
+            >
+              <Briefcase className="w-3.5 h-3.5" />
+              <span>{t('项目案例 · CASE STUDIES')}</span>
+            </div>
+            <h2
+              className={`text-3xl md:text-4xl font-bold mb-4 ${
+                isDark ? 'text-white' : 'text-zinc-900'
+              }`}
+            >
+              {t('真实交付过的系统与数据平台')}
+            </h2>
+            <p className={`text-base sm:text-lg ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              {t('以下为已脱敏的项目界面节选，覆盖医药采购、医药 CRM、履约运营、互联网医疗数据运营与电商查价工作台。')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-4 flex flex-col space-y-3">
+              {cases.map((item, index) => {
+                const isActive = item.id === activeCaseId;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveCaseId(item.id)}
+                    className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                      isActive
+                        ? isDark
+                          ? 'bg-indigo-600/15 border-indigo-500/60 text-white shadow-[0_0_25px_rgba(99,102,241,0.12)]'
+                          : 'bg-indigo-50/90 border-indigo-400 text-zinc-900 shadow-sm'
+                        : isDark
+                        ? 'bg-zinc-900/60 border-zinc-800/70 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                        : 'bg-white border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300'
+                    }`}
+                  >
+                    <div className="flex items-center space-x-3.5 min-w-0">
+                      <span
+                        className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                          isActive
+                            ? 'bg-indigo-600 text-white'
+                            : isDark
+                            ? 'bg-zinc-800 text-zinc-400'
+                            : 'bg-zinc-100 text-zinc-600'
+                        }`}
+                      >
+                        0{index + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-sm sm:text-base leading-snug">
+                          {item.name}
+                        </span>
+                        <span className="block text-xs text-zinc-500 mt-1">
+                          {item.tag} · {item.shots.length} {t('张截图')}
+                        </span>
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        isActive
+                          ? isDark
+                            ? 'text-indigo-400 translate-x-1'
+                            : 'text-indigo-600 translate-x-1'
+                          : isDark
+                          ? 'text-zinc-600'
+                          : 'text-zinc-400'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className={`lg:col-span-8 border rounded-3xl p-6 sm:p-8 ${
+                isDark
+                  ? 'bg-gradient-to-br from-zinc-900 to-zinc-950 border-zinc-800/80'
+                  : 'bg-white border-zinc-200/90 shadow-sm'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span
+                  className={`inline-flex items-center px-3 py-1 rounded-full border text-xs font-medium ${
+                    isDark
+                      ? 'bg-white/5 border-white/10 text-indigo-300'
+                      : 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                  }`}
+                >
+                  {activeCase.tag}
+                </span>
+                <span className="text-xs text-zinc-500">
+                  {activeCase.shots.length} {t('张截图')}
+                </span>
+              </div>
+              <h3 className={`text-xl sm:text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
+                {activeCase.name}
+              </h3>
+              <p className={`text-sm sm:text-base leading-relaxed mb-5 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                {activeCase.desc}
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+                {activeCase.highlights.map((h, i) => (
+                  <li
+                    key={i}
+                    className={`flex items-start space-x-2 text-xs leading-relaxed px-3 py-2 rounded-xl border ${
+                      isDark ? 'bg-black/30 border-zinc-800/70 text-zinc-300' : 'bg-zinc-50 border-zinc-200 text-zinc-700'
+                    }`}
+                  >
+                    <CheckCircle2 className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {activeCase.shots.map((shot, i) => (
+                  <button
+                    key={shot.src}
+                    type="button"
+                    onClick={() => setLightbox({ caseId: activeCase.id, index: i })}
+                    aria-label={`${t('查看大图')}: ${shot.caption}`}
+                    className={`group relative rounded-xl overflow-hidden border text-left cursor-zoom-in transition-all ${
+                      isDark ? 'border-zinc-800 hover:border-indigo-500/50' : 'border-zinc-200 hover:border-indigo-300'
+                    }`}
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.caption}
+                      width={shot.w}
+                      height={shot.h}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full aspect-[16/10] object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-10 pointer-events-none">
+                      <span className="text-xs sm:text-sm text-white font-medium">{shot.caption}</span>
+                    </div>
+                    <span className="absolute top-2 right-2 px-2 py-1 rounded-md bg-black/60 text-white text-[10px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                      {t('查看大图')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 企业 AI 实战赋能与内训 */}
       <section
         id="training"
@@ -2265,6 +2530,73 @@ export default function App() {
               className="w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-2xl bg-white p-2 border border-zinc-200"
             />
             <p className="text-xs text-zinc-500 mt-4 font-mono">{t('微信号：yuanzhaoyang001')}</p>
+          </div>
+        </div>
+      )}
+
+      {/* 案例大图弹层 */}
+      {lightbox && activeLightboxCase && (
+        <div
+          className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxCase.shots[lightbox.index].caption}
+        >
+          <div className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label={t('关闭大图')}
+              className="absolute -top-10 right-0 p-2 text-white/80 hover:text-white transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="rounded-2xl overflow-hidden border border-white/15 bg-white shadow-2xl">
+              <img
+                src={activeLightboxCase.shots[lightbox.index].src}
+                alt={activeLightboxCase.shots[lightbox.index].caption}
+                width={activeLightboxCase.shots[lightbox.index].w}
+                height={activeLightboxCase.shots[lightbox.index].h}
+                className="w-full h-auto max-h-[76vh] object-contain bg-white"
+              />
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-4 text-white">
+              <button
+                type="button"
+                aria-label={t('上一张')}
+                onClick={() =>
+                  setLightbox((p) => ({
+                    ...p,
+                    index: (p.index - 1 + activeLightboxCase.shots.length) % activeLightboxCase.shots.length
+                  }))
+                }
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors shrink-0"
+              >
+                <ArrowRight className="w-5 h-5 rotate-180" />
+              </button>
+              <div className="text-center min-w-0">
+                <div className="text-sm font-semibold truncate">
+                  {activeLightboxCase.shots[lightbox.index].caption}
+                </div>
+                <div className="text-xs text-white/60 truncate">
+                  {activeLightboxCase.name} · {lightbox.index + 1} / {activeLightboxCase.shots.length}
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label={t('下一张')}
+                onClick={() =>
+                  setLightbox((p) => ({
+                    ...p,
+                    index: (p.index + 1) % activeLightboxCase.shots.length
+                  }))
+                }
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors shrink-0"
+              >
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       )}
