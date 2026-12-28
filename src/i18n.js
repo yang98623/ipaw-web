@@ -529,7 +529,7 @@ export const EN = {
   '异常待办': 'Exception queue',
   '履约单': 'Fulfillment orders',
   '履约分析': 'Fulfillment analytics',
-  '睿择健康 · 业务运营中心': 'RuiZe Health · Business Operations Center',
+  '业务运营中心': 'Business Operations Center',
   '互联网医疗 · 数据运营': 'Internet healthcare · Data operations',
   '覆盖线上购药与互联网医院业务的数据运营后台：经营总览、订单管理、问诊管理、理赔管理、用户运营台、用户分群与标签体系。':
     'A data operations console for online pharmacy and internet hospital businesses: business overview, orders, consultations, claims, user operations console, segmentation and tagging.',
